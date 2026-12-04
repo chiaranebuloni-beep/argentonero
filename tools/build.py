@@ -178,7 +178,7 @@ DETAIL = '''<!-- DETTAGLIO: lo scorrimento zooma su parti dell'anello e fa uscir
     </div>
     <div class="dtz-stage">
       <div class="dtz-cam"><img class="dtz-img" src="assets/360/fede-pallinata/detail.webp" alt="Fede Piccola Pallinata in argento 925, vista di profilo" draggable="false"></div>
-      <span class="dtz-c l" data-k="1" data-i18n="dz.1">Pallinatura fatta a mano</span>
+      <span class="dtz-c l" data-k="1" data-i18n="dz.1">Modellato in 3D, rifinito a mano</span>
       <span class="dtz-c r" data-k="2" data-i18n="dz.2">92,5% argento puro</span>
       <span class="dtz-c l" data-k="3" data-i18n="dz.3">Fondi ossidati, profondità</span>
       <span class="dtz-c r" data-k="4" data-i18n="dz.4">Senza nichel, anallergico</span>
@@ -188,7 +188,7 @@ DETAIL = '''<!-- DETTAGLIO: lo scorrimento zooma su parti dell'anello e fa uscir
 
 '''
 PHRASE = '''<!-- FRASE -->
-<section class="phrase"><p class="d-title" data-i18n-html="ph.t">Argento forgiato a mano,<br>per chi non passa inosservato.</p><p class="phrase-sig">Argento Nero</p></section>
+<section class="phrase"><p class="d-title" data-i18n-html="ph.t">Disegnato in 3D, rifinito a mano:<br>per chi non passa inosservato.</p><p class="phrase-sig">Argento Nero</p></section>
 
 '''
 BESTSELLER = '''<!-- BEST SELLER -->
@@ -221,7 +221,7 @@ hero_e = """<section class="vE">
       <h1 class="vE-h">Argento Nero</h1>
     </div>
     <div class="vE-side">
-      <p class="banner-sub" data-i18n="hero.sub">Anelli, fedi e collane forgiati a mano in Italia, con pietre naturali e finitura anticata. Gotico, rock, mai banale.</p>
+      <p class="banner-sub" data-i18n="hero.sub">Anelli, fedi e collane modellati in 3D e rifiniti a mano in Italia, con pietre naturali e finitura anticata. Gotico, rock, mai banale.</p>
       <a class="btn" href="#dichiarazione" data-i18n="hero.cta1">Scopri Argento Nero ↓</a>
     </div>
   </div>
@@ -260,7 +260,7 @@ hero_c = """<section class="hero vC">
   <div class="vC-left">
     <p class="mono" data-i18n="hero.tag">[Argento 925 · Fatto a mano in Italia]</p>
     <h1 class="wordmark"><span>Argento</span> <span>Nero</span></h1>
-    <p class="banner-sub" data-i18n="hero.sub">Anelli, fedi e collane forgiati a mano in Italia, con pietre naturali e finitura anticata. Gotico, rock, mai banale.</p>
+    <p class="banner-sub" data-i18n="hero.sub">Anelli, fedi e collane modellati in 3D e rifiniti a mano in Italia, con pietre naturali e finitura anticata. Gotico, rock, mai banale.</p>
     <a class="btn" href="#dichiarazione" data-i18n="hero.cta1">Scopri Argento Nero ↓</a>
   </div>
   <div class="vC-right"><img src="assets/reference/ambientazione-mani.webp" alt="Mani che coprono il volto, con anelli in argento 925 e un bracciale a catena"></div>
@@ -285,7 +285,7 @@ hero_depth = '''<section class="hero hero-depth">
   </div>
   <div class="hd-under">
     <p class="mono" data-i18n="hero.tag">[Argento 925 · Fatto a mano in Italia]</p>
-    <p class="banner-sub" data-i18n="hero.sub">Anelli, fedi e collane forgiati a mano in Italia.</p>
+    <p class="banner-sub" data-i18n="hero.sub">Anelli, fedi e collane modellati in 3D e rifiniti a mano in Italia.</p>
     <a class="btn" href="catalogo.html" data-i18n="hero.cta3">Scopri la collezione</a>
   </div>
 </section>
@@ -435,7 +435,7 @@ chi = '''<section class="cs-hero">
   <img class="cs-bg" src="assets/reference/ambientazione-collo-croce.webp" alt="Silhouette di una donna con un orecchino a croce e un collare in argento">
   <div class="cs-txt">
     <h1 class="d-title huge" data-i18n="ab.title">Chi siamo</h1>
-    <p class="cs-sub" data-i18n="ab.sub">Gioielli gotici in argento 925, forgiati a mano in Italia.</p>
+    <p class="cs-sub" data-i18n="ab.sub">Gioielli gotici in argento 925, modellati in 3D e rifiniti a mano in Italia.</p>
   </div>
 </section>
 <div class="ticker mono" aria-hidden="true"><div class="tk-track" data-i18n-html="tk2.t"></div></div>
