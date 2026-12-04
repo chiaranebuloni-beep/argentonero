@@ -206,6 +206,7 @@ BESTSELLER = '''<!-- BEST SELLER -->
 hero_e = """<section class="vE">
   <div class="vE-bg"><img src="assets/reference/ambientazione-mani.webp" alt="Mani che coprono il volto, con anelli in argento 925 e un bracciale a catena"></div>
   <div class="vE-line mono">
+    <div class="vE-trk">
     <a href="catalogo.html" data-i18n="ve.1">Scopri</a>
     <a href="catalogo.html" data-i18n="ve.2">la collezione</a>
     <span>:</span>
@@ -214,6 +215,17 @@ hero_e = """<section class="vE">
     <span data-i18n="ve.4">Argento 925</span>
     <span>+</span>
     <span data-i18n="ve.5">Nickel free</span>
+    </div>
+    <div class="vE-trk vE-dup" aria-hidden="true">
+    <a tabindex="-1" href="catalogo.html" data-i18n="ve.1">Scopri</a>
+    <a tabindex="-1" href="catalogo.html" data-i18n="ve.2">la collezione</a>
+    <span>:</span>
+    <span data-i18n="ve.3">Fatto a mano in Italia</span>
+    <span>+</span>
+    <span data-i18n="ve.4">Argento 925</span>
+    <span>+</span>
+    <span data-i18n="ve.5">Nickel free</span>
+    </div>
   </div>
   <div class="vE-bottom">
     <div class="vE-name">
@@ -352,7 +364,7 @@ form = '''<section class="cu-form-sec">
   </div>
 </section>
 '''
-custom_page = custom.replace('id="waCustom"', 'data-wa="wa.custom"').replace('id="sealText"', 'class="sealText"')
+custom_page = custom.replace('id="waCustom"', 'data-wa="wa.custom"')
 custom_page = re.sub(r'\s*<p class="mono" data-i18n="c.tag">.*?</h2>', '', custom_page, count=1, flags=re.S)
 su_hero = '''<section class="cs-hero cu-hero">
   <img class="cs-bg" src="assets/reference/ambientazione-su-misura-disegno.webp" alt="Anello in argento 925 con rilievo di due mani, accanto al suo disegno tecnico a matita con misure e dettagli">
