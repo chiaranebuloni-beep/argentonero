@@ -1553,3 +1553,7 @@ svg.arr.br{bottom:34px;right:34px;transform:scale(-1,-1)}
 .dtz-c.l::before{left:calc(100% + var(--ln))!important}
 .dtz-c.r::before{right:calc(100% + var(--ln))!important}
 @media (max-width:760px){.dtz-stage{--ln:14px;--gap:10px}}
+
+.ft-bottom a{color:var(--mute);transition:color .2s}.ft-bottom a:hover{color:var(--ink)}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+@media (max-width:760px){.ft-legal{gap:6px 16px}}

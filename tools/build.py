@@ -143,8 +143,8 @@ FOOT = '''
     </div>
   </div>
   <div class="ft-bottom">
-    <p><span data-i18n="ft.where">[Sede]</span>: <span data-i18n="ft.addr">Via XXV Aprile, 90A, 52048 Monte San Savino AR</span> · P.IVA <span data-i18n="ft.vat">da inserire</span></p>
-    <p>© 2026 Argento Nero</p>
+    <p>Golden Eyes S.r.l. · <span data-i18n="ft.addr">Via XXV Aprile, 90A, 52048 Monte San Savino AR</span> · <a href="mailto:ordini@argentonero.shop">ordini@argentonero.shop</a></p>
+    <p class="ft-legal"><a href="https://www.argentonero.shop/privacy-policy" target="_blank" rel="noopener">Privacy</a><a href="https://www.argentonero.shop/about-1" target="_blank" rel="noopener">Cookie</a><a href="https://www.argentonero.shop/copia-di-privacy-policy" target="_blank" rel="noopener" data-i18n="ft.returns">Resi e rimborsi</a><span>© 2026 Argento Nero</span></p>
   </div>
 </footer>
 
@@ -401,6 +401,16 @@ contatti = '''<section class="contact-page page-top">
     <a class="ct-cell" href="https://www.instagram.com/argentonero_/?hl=it" target="_blank" rel="noopener">
       <span class="mono">[Instagram]</span>
       <b data-i18n="ct.ig.t">Seguici su Instagram</b>
+      <span class="ct-go">→</span>
+    </a>
+    <a class="ct-cell" href="mailto:ordini@argentonero.shop">
+      <span class="mono">[Email]</span>
+      <b>ordini@argentonero.shop</b>
+      <span class="ct-go">→</span>
+    </a>
+    <a class="ct-cell" href="https://www.facebook.com/people/Argento-Nero/100090586269687/" target="_blank" rel="noopener">
+      <span class="mono">[Facebook]</span>
+      <b data-i18n="ct.fb.t">Seguici su Facebook</b>
       <span class="ct-go">→</span>
     </a>
     <a class="ct-cell" href="su-misura.html">
