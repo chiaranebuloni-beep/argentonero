@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+.vercel/
+.claude/
+CLAUDE.md
+# pagine di prova, non pubblicate
+home-a.html
+home-b.html
+home-c.html
+home-d.html
+hero-prova.html
