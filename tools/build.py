@@ -170,7 +170,7 @@ featured = '''<!-- SU MISURA (anteprima): immagine a tutto schermo con il testo 
 </section>
 '''
 DETAIL = '''<!-- DETTAGLIO: lo scorrimento zooma su parti dell'anello e fa uscire le note -->
-<section class="detail dtz" id="dettaglio">
+<section class="detail dtz calm" id="dettaglio">
   <div class="dtz-pin">
     <div class="dtz-head">
       <p class="mono" data-i18n="dt.tag">[Ogni pezzo]</p>
@@ -242,7 +242,7 @@ hero_e = """<section class="vE">
 """
 page('index.html', 'Argento Nero | Gioielli in argento 925 fatti a mano in Italia',
      'Argento Nero crea anelli, fedi e collane in argento 925 fatti a mano in Italia, nickel free, con pietre naturali. Stile gotico e rock, realizzazioni su misura.',
-     hero_e + PHRASE + ed2 + BESTSELLER + featured, cls='home')
+     hero_e + PHRASE + ed2 + BESTSELLER + DETAIL + featured, cls='home')
 
 # ---------- 4 PROPOSTE PER LA HERO (pagine separate: la home non cambia) ----------
 PROPBAR = """<nav class="prop-bar mono" aria-label="Proposte">
@@ -286,7 +286,7 @@ variants = {
 }
 for k, h in variants.items():
     page('home-' + k + '.html', 'Argento Nero | Proposta ' + k.upper(), 'Proposta ' + k.upper() + ' per la home di Argento Nero.',
-         PROPBAR + h + PHRASE + ed2 + BESTSELLER + featured, cls='home')
+         PROPBAR + h + PHRASE + ed2 + BESTSELLER + DETAIL + featured, cls='home')
 
 # ---------- PROVA: nome dietro la persona (pagina separata, la home non cambia) ----------
 hero_depth = '''<section class="hero hero-depth">

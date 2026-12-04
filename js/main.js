@@ -603,6 +603,7 @@ applyI18n(); observe(); fit();
 /* sezione dettaglio: scorrendo, la camera zooma su parti dell'anello e escono le note */
 (() => {
   const sec = $('.dtz'); if (!sec) return;
+  if (sec.classList.contains('calm')) { new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { sec.classList.add('in'); o.disconnect(); } }), {threshold: .35}).observe(sec); return; }
   const cam = $('.dtz-cam'), stage = $('.dtz-stage'), chips = $$('.dtz-c');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* tappe: p = avanzamento 0..1, s = zoom, fx/fy = punto messo al centro (0..1 dell'immagine), k = nota visibile */
