@@ -656,3 +656,11 @@ applyI18n(); observe(); fit();
     $('.nm', t).textContent = txt(p.name); $('.pr', t).textContent = eur(p.price);
   });
 })();
+
+
+/* se la dichiarazione è nascosta (telefono), il pulsante della hero porta ai Best seller */
+(() => {
+  const e = $('#dichiarazione'), btn = $('.vE-side .btn'); if (!e || !btn) return;
+  const fix = () => { btn.setAttribute('href', getComputedStyle(e).display === 'none' ? '#bestseller' : '#dichiarazione'); };
+  fix(); addEventListener('resize', fix);
+})();
