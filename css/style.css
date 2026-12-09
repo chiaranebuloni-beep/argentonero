@@ -1611,3 +1611,30 @@ body{overflow-x:clip!important}
   .dtz.calm .dtz-c,.dtz.calm .dtz-c.l,.dtz.calm .dtz-c.r{position:static!important;transform:none!important;width:auto;max-width:none;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:0!important;white-space:normal;text-align:center;justify-content:center;font-size:10.5px;padding:11px 10px;line-height:1.35}
   .dtz.calm .dtz-c::before,.dtz.calm .dtz-c::after{display:none!important}
 }
+
+
+/* ===== Guida alle taglie: hero con immagine e titolo, come le altre pagine ===== */
+.tg-hero{position:relative;margin-top:var(--hh);height:clamp(440px,74vh,800px);background:#fff;overflow:hidden}
+.tg-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.tg-txt{position:absolute;left:clamp(16px,2.2vw,32px);right:16px;bottom:clamp(28px,6vh,60px);z-index:2;color:#fff;mix-blend-mode:difference}
+.tg-txt .d-title{color:#fff;margin:0;font-size:clamp(52px,9vw,150px);line-height:.9}
+.tg-sub{margin:16px 0 0;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(12px,1vw,14px);color:#fff;max-width:36ch}
+.tg-hero + .ticker + .sz-split{padding-top:70px}
+@media (max-width:760px){
+  .tg-hero{height:min(78svh,620px)}
+  .tg-bg{object-position:50% 36%}
+  .tg-txt .d-title{font-size:clamp(46px,14vw,72px)}
+  .tg-hero + .ticker + .sz-split{padding-top:44px}
+}
+
+/* taglie: su computer il testo sta a sinistra sul bianco dell'immagine, la mano a destra */
+@media (min-width:761px){
+  .tg-bg{left:auto;right:0;width:64%;object-position:42% 32%}
+  .tg-txt{mix-blend-mode:normal;color:#0a0a0a;bottom:clamp(32px,8vh,80px);right:auto;max-width:48%}
+  .tg-txt .d-title{color:#0a0a0a;font-size:clamp(48px,7.4vw,124px)}
+  .tg-sub{color:#0a0a0a}
+}
+@media (min-width:761px){
+  .tg-txt{max-width:34%}
+  .tg-txt .d-title{font-size:clamp(46px,6.8vw,112px);line-height:.92}
+}

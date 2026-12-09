@@ -19,7 +19,7 @@ about = between('<!-- CHI SIAMO', '<!-- CATALOGO')
 custom = between('<!-- SU MISURA', '<!-- TAGLIE')
 taglie = between('<!-- TAGLIE', '<!-- VIDEO')
 video = between('<!-- VIDEO', '<!-- FAQ')
-taglie = taglie.replace('<h2 class="d-title" data-i18n="z.title">Guida alle taglie</h2>', '<h1 class="d-title" data-i18n="z.title">Guida alle taglie</h1>', 1).replace('<!--PDF-->', '''<div class="pdf-dl"><a class="btn" data-pdf href="assets/downloads/guida-taglie-argento-nero-it.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-i18n="z.pdf">Scarica la guida stampabile (PDF)</span></a><p class="mono" data-i18n="z.pdfnote">Stampa al 100% · misuratore di cerchi, striscia e tabella</p></div>''', 1)
+taglie = taglie.replace('<h2 class="d-title" data-i18n="z.title">Guida alle taglie</h2>', '', 1).replace('<!--PDF-->', '''<div class="pdf-dl"><a class="btn" data-pdf href="assets/downloads/guida-taglie-argento-nero-it.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-i18n="z.pdf">Scarica la guida stampabile (PDF)</span></a><p class="mono" data-i18n="z.pdfnote">Stampa al 100% · misuratore di cerchi, striscia e tabella</p></div>''', 1)
 faq = between('<!-- FAQ', '</main>')
 
 # i link a pagine vere
@@ -389,8 +389,17 @@ tab = '''<section class="sz-table">
   </div>
 </section>
 '''
+tg_hero = '''<section class="tg-hero">
+  <img class="tg-bg" src="assets/reference/ambientazione-mano-anello.webp" alt="Una mano regge un anello in argento sospeso">
+  <div class="tg-txt">
+    <h1 class="d-title huge" data-i18n="z.title">Guida alle taglie</h1>
+    <p class="tg-sub" data-i18n="z.hsub">Trova la misura giusta del tuo anello, da casa.</p>
+  </div>
+</section>
+<div class="ticker mono" aria-hidden="true"><div class="tk-track" data-i18n-html="tk3.t"></div></div>
+'''
 page('taglie.html', 'Guida alle taglie degli anelli | Argento Nero',
-     'Come trovare la taglia del tuo anello: misura il diametro o la circonferenza e scopri la misura italiana. Realizziamo ogni taglia su richiesta.', taglie + tab)
+     'Come trovare la taglia del tuo anello: misura il diametro o la circonferenza e scopri la misura italiana. Realizziamo ogni taglia su richiesta.', tg_hero + taglie + tab)
 
 # ---------- VIDEO ----------
 page('video.html', 'Video e reel | Argento Nero',
