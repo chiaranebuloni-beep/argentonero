@@ -305,11 +305,15 @@ hero_depth = '''<section class="hero hero-depth">
 page('hero-prova.html', 'Argento Nero | Prova hero', 'Prova: nome dietro la persona.', hero_depth, cls='home')
 
 # ---------- CATALOGO ----------
-catalogo = '''<section class="catalog page-top" id="catalogo">
-  <div class="cat-head">
-    <h1 class="d-title" data-i18n="cat.title">Catalogo</h1>
-    <p class="cat-sub" data-i18n="cat.sub">Dodici creazioni in argento 925, tutte nickel free e consegnate nel packaging firmato Argento Nero.</p>
+catalogo = '''<section class="cs-hero cat-hero">
+  <img class="cs-bg" src="assets/reference/ambientazione-catalogo.webp" alt="Anelli e catena in argento su roccia scura con un ramo di spine">
+  <div class="cs-txt">
+    <h1 class="d-title huge" data-i18n="cat.title">Catalogo</h1>
+    <p class="cs-sub" data-i18n="cat.sub">Dodici creazioni in argento 925, tutte nickel free e consegnate nel packaging firmato Argento Nero.</p>
   </div>
+</section>
+<div class="ticker mono" aria-hidden="true"><div class="tk-track" data-i18n-html="tk4.t"></div></div>
+<section class="catalog" id="catalogo">
   <div class="filters mono">
     <div class="tabs" id="tabs">
       <button class="on" data-f="tutti" data-i18n="f.all">Tutti</button>

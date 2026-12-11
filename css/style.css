@@ -1638,3 +1638,15 @@ body{overflow-x:clip!important}
   .tg-txt{max-width:34%}
   .tg-txt .d-title{font-size:clamp(46px,6.8vw,112px);line-height:.92}
 }
+
+/* Catalogo: hero con natura morta (soggetto a destra, nero a sinistra) */
+.cat-hero{height:clamp(420px,68vh,760px);background:#000}
+.cat-hero .cs-bg{object-position:80% 55%}
+.cat-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 55%)}
+@media (max-width:760px){
+  .cat-hero{height:min(74vh,600px)}
+  .cat-hero .cs-bg{height:68%;object-position:88% 50%}
+  .cat-hero::after{background:linear-gradient(0deg,#000 33%,rgba(0,0,0,0) 54%)}
+  .cat-hero .cs-txt{bottom:34px}
+}
+.sub main>section.cat-hero + .ticker + .catalog,.cat-hero ~ .catalog{padding-top:34px!important;border-top:0}
