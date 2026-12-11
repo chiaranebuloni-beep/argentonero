@@ -427,7 +427,7 @@ contatti = '''<section class="cs-hero cat-hero ct-hero">
   <img class="cs-bg" src="assets/reference/ambientazione-contatti.webp" alt="Dettaglio ravvicinato di rami di spine in bianco e nero">
   <div class="cs-txt">
     <h1 class="d-title huge" data-i18n="ct.title">Contatti</h1>
-    <p class="cs-sub" data-i18n="ct.sub">Scrivici per un'informazione, una misura o un progetto su misura: rispondiamo il prima possibile.</p>
+    <p class="cs-sub" data-i18n="ct.sub">Scrivici per un'informazione, una misura o un progetto su misura: rispondiamo entro 48 ore.</p>
   </div>
 </section>
 <div class="ticker mono" aria-hidden="true"><div class="tk-track" data-i18n-html="tk6.t"></div></div>
