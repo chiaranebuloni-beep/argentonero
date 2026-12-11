@@ -1716,10 +1716,19 @@ body{overflow-x:clip!important}
   .cu-steps li{flex-direction:row;text-align:left;gap:18px;align-items:baseline;padding:16px 0}
   .cu-steps li+li{border-top:1px solid var(--line)}
 }
-/* Taglie: due colonne, istruzioni centrate sull'altezza del misuratore */
+/* Taglie: misuratore quadrato a sinistra; a destra il testo parte dal bordo alto e il PDF chiude sul bordo basso */
+.sz-split .sz-right{grid-row:1;position:static}
+.sz-split .sz-left{grid-row:1;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.sz-split .sz-left .sz-row{border:0;padding:0}
+.sz-split .sz-left .pdf-dl{margin:0}
+.sz-split .sz-left .pdf-dl .btn{width:100%;justify-content:center}
 @media (min-width:1001px){
-  .sizes.sz-split{align-items:center}
-  .sz-split .sz-right{position:static}
+  .sizes.sz-split{grid-template-columns:minmax(0,45%) minmax(0,1fr)!important;align-items:stretch}
+  .sizes.sz-split .sz-right{grid-column:1}
+  .sizes.sz-split .sz-left{grid-column:2}
+  .sz-split .sz-tool{aspect-ratio:1;min-height:520px;width:100%;max-width:640px!important}
+  .sizes.sz-split{grid-template-columns:minmax(0,min(45%,640px)) minmax(0,1fr)!important}
   .sz-split .sz-row{grid-template-columns:170px minmax(0,1fr)}
 }
-.sz-split .sz-left .pdf-dl .btn{width:100%;justify-content:center}
+@media (min-width:1001px) and (max-width:1250px){.sz-split .sz-row{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media (max-width:1000px){.sz-split .sz-left{grid-row:2}}
