@@ -1650,3 +1650,8 @@ body{overflow-x:clip!important}
   .cat-hero .cs-txt{bottom:34px}
 }
 .sub main>section.cat-hero + .ticker + .catalog,.cat-hero ~ .catalog{padding-top:34px!important;border-top:0}
+.cat-hero ~ .faq{padding-top:34px!important;border-top:0}
+.cat-hero ~ .faq .faq-list{margin-top:0}
+.cat-hero ~ .contact-page{padding-top:34px}
+.cat-hero ~ .contact-page .ct-grid{margin-top:0}
+@media (max-width:760px){.cat-hero.ct-hero .cs-bg{object-position:80% 50%}}

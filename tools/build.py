@@ -410,13 +410,28 @@ page('video.html', 'Video e reel | Argento Nero',
      'Il laboratorio Argento Nero in video: la lavorazione dell\'argento 925, i gesti e i dettagli dei nostri gioielli.', video)
 
 # ---------- FAQ ----------
+faq_hero = '''<section class="cs-hero cat-hero">
+  <img class="cs-bg" src="assets/reference/ambientazione-faq.webp" alt="Anello in argento con grande pietra sfaccettata su roccia scura">
+  <div class="cs-txt">
+    <h1 class="d-title huge">FAQ</h1>
+    <p class="cs-sub" data-i18n="fq.sub">Materiali, taglie, spedizioni e cura dell'argento: le risposte alle domande più frequenti.</p>
+  </div>
+</section>
+<div class="ticker mono" aria-hidden="true"><div class="tk-track" data-i18n-html="tk5.t"></div></div>
+'''
 page('faq.html', 'Domande frequenti | Argento Nero',
-     'Materiali, taglie, spedizioni, finitura anticata e cura dell\'argento: le risposte alle domande più frequenti su Argento Nero.', faq.replace('<h2 class="d-title">FAQ</h2>', '<h1 class="d-title">FAQ</h1>'))
+     'Materiali, taglie, spedizioni, finitura anticata e cura dell\'argento: le risposte alle domande più frequenti su Argento Nero.', faq_hero + re.sub(r'\s*<h2 class="d-title">FAQ</h2>', '', faq))
 
 # ---------- CONTATTI ----------
-contatti = '''<section class="contact-page page-top">
-  <h1 class="d-title huge" data-i18n="ct.title">Contatti</h1>
-  <p class="cat-sub" data-i18n="ct.sub">Scrivici per un'informazione, una misura o un progetto su misura: rispondiamo il prima possibile.</p>
+contatti = '''<section class="cs-hero cat-hero ct-hero">
+  <img class="cs-bg" src="assets/reference/ambientazione-contatti.webp" alt="Dettaglio ravvicinato di rami di spine in bianco e nero">
+  <div class="cs-txt">
+    <h1 class="d-title huge" data-i18n="ct.title">Contatti</h1>
+    <p class="cs-sub" data-i18n="ct.sub">Scrivici per un'informazione, una misura o un progetto su misura: rispondiamo il prima possibile.</p>
+  </div>
+</section>
+<div class="ticker mono" aria-hidden="true"><div class="tk-track" data-i18n-html="tk6.t"></div></div>
+<section class="contact-page">
   <div class="ct-grid">
     <a class="ct-cell" data-wa="wa.generic" href="#" target="_blank" rel="noopener">
       <span class="mono" data-i18n="ct.wa.l">[WhatsApp]</span>
