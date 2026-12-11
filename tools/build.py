@@ -52,12 +52,7 @@ HEAD = '''<!doctype html>
   <img class="pl-thorn" src="assets/reference/spine-cut-v.png" alt="">
   <div class="pl-content">
     <img class="pl-logo" src="assets/brand/logo.png" alt="">
-    <div class="pl-wordwrap">
-      <div class="pl-word pl-outline" data-fit><span>Argento</span> <span>Nero</span></div>
-      <div class="pl-word pl-fill" data-fit><span>Argento</span> <span>Nero</span></div>
-    </div>
     <div class="pl-foot">
-      <span class="mono pl-tag">Argento 925<br>Fatto a mano in Italia</span>
       <span class="pl-count"><b class="pl-num">0</b><i>%</i></span>
     </div>
   </div>

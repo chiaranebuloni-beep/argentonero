@@ -2,7 +2,7 @@
 """Scontorna le foto prodotto (macOS Vision), toglie il riflesso, centra e aggiunge un'ombra morbida.
 Richiede il binario `cut` compilato da tools/cut.swift:  swiftc -O tools/cut.swift -o /tmp/cut
 Uso: python3 tools/cutout.py /tmp/cut"""
-import sys, subprocess, pathlib, tempfile
+import os, sys, subprocess, pathlib, tempfile
 from PIL import Image, ImageChops, ImageFilter, ImageDraw
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -40,6 +40,23 @@ def find_contact(img):
     if yb is None or not (top + H * 0.44 <= yb <= top + H * 0.93):
         return None
     return int((yb + 4) * img.height / sm.height)
+
+def process_necklace(inp, outp):
+    """Collane: nelle foto la catena esce dal bordo. Si tiene l'inquadratura originale (niente
+    ritaglio né ricentratura), così la catena scende dal bordo del riquadro e non sembra tagliata.
+    La foto indossata (.jpg) resta intera, senza scontorno."""
+    img = Image.open(inp).convert('RGB')
+    if inp.suffix.lower() in ('.jpg', '.jpeg'):
+        im = img.convert('RGBA')
+    else:
+        raw = tmp / 'cut.png'
+        r = subprocess.run([cut_bin, str(inp), str(raw)], capture_output=True, text=True)
+        if 'OK' not in r.stdout:
+            return False
+        im = img.convert('RGBA'); im.putalpha(Image.open(raw).convert('RGBA').split()[-1])
+    outp.parent.mkdir(parents=True, exist_ok=True)
+    im.resize((SIZE, SIZE), Image.LANCZOS).save(outp, optimize=True)
+    return True
 
 def process(inp, outp):
     """Fondo grigio -> trasparente. Il gioiello è scontornato; il riflesso/ombra della foto resta,
@@ -90,11 +107,14 @@ def process(inp, outp):
 
 ok = bad = 0
 for folder in sorted(p for p in src_dir.iterdir() if p.is_dir()):
+    if os.environ.get('ONLY') and not folder.name.startswith(tuple(os.environ['ONLY'].split(','))):
+        continue
     for f in sorted(folder.iterdir()):
         if f.suffix.lower() not in ('.png', '.jpg', '.jpeg'):
             continue
         out = out_dir / folder.name / (f.stem + '.png')
-        if process(f, out):
+        fn = process_necklace if folder.name.startswith(('collana', 'catena')) else process
+        if fn(f, out):
             ok += 1
         else:
             bad += 1; print('FALLITO', f)

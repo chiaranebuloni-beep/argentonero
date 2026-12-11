@@ -234,12 +234,12 @@ const catLabel = c => ({anelli:'cat.ring', fedi:'cat.band', collane:'cat.neck'}[
 const label = p => p.theme.includes('fedi') ? 'cat.band' : catLabel(p.cat);
 const eur = n => '€ ' + n.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US');
 const txt = v => typeof v === 'string' ? v : v[lang];
-const img = (p, i) => `assets/products-cut/${p.folder}/${i + 1}.png`;
+const img = (p, i) => `assets/products-cut/${p.folder}/${i + 1}.png?v=2`;
 const waLink = msg => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
 /* scheda breve (catalogo, in evidenza, correlati) */
 const card = p => `
-  <a class="row" href="prodotto.html?p=${p.id}" aria-label="${txt(p.name)}">
+  <a class="row${p.cat === 'collane' ? ' hang' : ''}" href="prodotto.html?p=${p.id}" aria-label="${txt(p.name)}">
     <span class="n">[${tr(label(p))}]</span>
     <img class="th" src="${img(p, 0)}" alt="${txt(p.name)}, argento 925" loading="lazy">
     <span class="nm">${txt(p.name)}</span>
@@ -287,7 +287,14 @@ function renderCarousel() {
       <img src="${img(p, 0)}" alt="${txt(p.name)}, argento 925" loading="lazy" draggable="false">
       <span class="nm">${txt(p.name)}</span><span class="pr">${eur(p.price)}</span>
     </a>`; }).join('');
+  carButtons();
 }
+/* frecce solo se c'è davvero qualcosa da scorrere */
+function carButtons() {
+  const c = $('#carousel'), b = $('.bs .car-btns');
+  if (c && b) b.style.visibility = c.scrollWidth > c.clientWidth + 2 ? '' : 'hidden';
+}
+addEventListener('resize', carButtons);
 on('#carPrev', 'click', () => $('#carousel').scrollBy({left: -$('#carousel').clientWidth * .7, behavior: 'smooth'}));
 on('#carNext', 'click', () => $('#carousel').scrollBy({left: $('#carousel').clientWidth * .7, behavior: 'smooth'}));
 
@@ -362,7 +369,7 @@ function renderProduct() {
   document.title = `${txt(p.name)} | Argento Nero`;
   $('#crumbName').textContent = txt(p.name);
   $('#pp').innerHTML = `
-    <div class="pp-gal">
+    <div class="pp-gal${p.cat === 'collane' ? ' hang' : ''}">
       <img id="ppMain" src="${img(p, 0)}" alt="${txt(p.name)}, argento 925">
       <div class="pp-thumbs">${p.ext.map((_, i) => `<img src="${img(p, i)}" class="${i ? '' : 'on'}" alt="" data-i="${i}">`).join('')}</div>
     </div>
@@ -387,7 +394,7 @@ function renderProduct() {
       </div>
       <p class="note mono">${tr('p.note')}</p>
     </div>`;
-  $$('.pp-thumbs img').forEach(t => t.addEventListener('click', () => { $('#ppMain').src = img(p, +t.dataset.i); $$('.pp-thumbs img').forEach(x => x.classList.remove('on')); t.classList.add('on'); }));
+  $$('.pp-thumbs img').forEach(t => t.addEventListener('click', () => { $('#ppMain').src = img(p, +t.dataset.i); $('#ppMain').classList.toggle('worn', p.ext[+t.dataset.i] === 'jpg'); $$('.pp-thumbs img').forEach(x => x.classList.remove('on')); t.classList.add('on'); }));
   const old = $('.buybar'); if (old) old.remove();
   const bar = document.createElement('div'); bar.className = 'buybar';
   bar.innerHTML = `<div><span class="mono">${txt(p.name)}</span><b>${eur(p.price)}</b></div><button class="btn" type="button">${tr('p.add')}</button>`;
@@ -576,11 +583,11 @@ applyI18n(); observe(); fit();
     const el = now - t0, target = Math.min(real(), (el / MIN) * 100);
     shown += (target - shown) * 0.12;
     const p = Math.min(100, shown);
-    fill.style.clipPath = `inset(${(100 - p).toFixed(1)}% 0 0 0)`;
+    if (fill) fill.style.clipPath = `inset(${(100 - p).toFixed(1)}% 0 0 0)`;
     thorn.style.setProperty('--p', (p / 100).toFixed(3));
     num.textContent = Math.round(p);
     if ((real() >= 99.5 && el >= MIN && shown > 98) || el > MAX) {
-      fill.style.clipPath = 'inset(0% 0 0 0)'; thorn.style.setProperty('--p', 1); num.textContent = 100;
+      if (fill) fill.style.clipPath = 'inset(0% 0 0 0)'; thorn.style.setProperty('--p', 1); num.textContent = 100;
       setTimeout(close, 450); return;
     }
     requestAnimationFrame(frame);

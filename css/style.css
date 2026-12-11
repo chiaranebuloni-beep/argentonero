@@ -1655,3 +1655,30 @@ body{overflow-x:clip!important}
 .cat-hero ~ .contact-page{padding-top:34px}
 .cat-hero ~ .contact-page .ct-grid{margin-top:0}
 @media (max-width:760px){.cat-hero.ct-hero .cs-bg{object-position:80% 50%}}
+
+/* Collane: la catena scende dal bordo del riquadro, mai tagliata a metà */
+.row.hang .n{position:absolute;top:0;left:0;z-index:2}
+.row.hang .th{margin-bottom:28px;transform-origin:50% 0}
+.pp-gal.hang>img#ppMain:not(.worn){
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent,#000 16%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-composite:intersect}
+
+/* Best seller centrati quando ci stanno tutti; se non ci stanno si scorre dal primo */
+.bs .car>:first-child{margin-left:auto}
+.bs .car>:last-child{margin-right:auto}
+
+/* Caricamento: solo logo al centro e percentuale a destra */
+.pl-content .pl-logo{width:min(52vw,220px);margin:auto}
+.pl-content .pl-foot{justify-content:flex-end}
+@media (min-width:761px){.pl-content .pl-logo{width:min(18vw,250px)}}
+/* Hero: testo e pulsante più larghi, senza parole spezzate */
+@media (min-width:1001px){
+  .vE-side{grid-template-columns:clamp(430px,38vw,600px)!important}
+  .vE-side .banner-sub{hyphens:manual}
+  .vE-side .btn{justify-content:center;text-align:center}
+}
+/* Collane: etichetta leggibile sopra la catena */
+.row.hang .n{top:10px;left:10px;padding:3px 6px;background:#000}
+@media (min-width:761px){[data-i18n="c.wa"]{white-space:nowrap}}
