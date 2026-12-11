@@ -1754,3 +1754,5 @@ body{overflow-x:clip!important}
   .vE-side .btn{width:100%;justify-content:center;text-align:center;min-height:56px}
 }
 @media (max-width:760px){.vE{min-height:480px}}
+/* Chi siamo: foto Uroboro, anello sempre in vista */
+.ed-photo img.ph-uro{object-fit:cover;object-position:52% 36%}

@@ -472,6 +472,8 @@ page('contatti.html', 'Contatti | Argento Nero',
 
 # ---------- CHI SIAMO ----------
 ED1_CHI = ed1.replace('id="manifesto"', '')
+ED1_CHI, n = re.subn(r'<img src="assets/reference/post-spine\.webp"[^>]*>', '<img class="ph-uro" src="assets/reference/ambientazione-uroboro.webp" alt="Anello Uroboro in argento 925, un serpente che si morde la coda, su roccia scura" loading="lazy">', ED1_CHI)
+assert n == 1
 chi = '''<section class="cs-hero">
   <img class="cs-bg" src="assets/reference/ambientazione-collo-croce.webp" alt="Silhouette di una donna con un orecchino a croce e un collare in argento">
   <div class="cs-txt">
