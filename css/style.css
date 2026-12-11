@@ -1732,3 +1732,15 @@ body{overflow-x:clip!important}
 }
 @media (min-width:1001px) and (max-width:1250px){.sz-split .sz-row{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media (max-width:1000px){.sz-split .sz-left{grid-row:2}}
+/* Taglie: il metodo col filo usa tutta l'altezza del riquadro, con caratteri più grandi */
+@media (min-width:1001px){
+  .sz-split .sz-left{gap:26px}
+  .sz-split .sz-left .sz-info{flex:1;display:flex;flex-direction:column}
+  .sz-split .sz-left .sz-row{flex:1;display:flex;flex-direction:column;gap:18px}
+  .sz-split .sz-left .sz-row dt{font-size:clamp(20px,2.1vw,32px)!important;line-height:1.1}
+  .sz-split .sz-left .sz-row dd{flex:1;display:flex;flex-direction:column}
+  .sz-split .sz-left .sz-row dd p{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:0;border-top:1px solid var(--line);font-size:clamp(15px,1.2vw,18px);line-height:1.5}
+  .sz-split .sz-left .sz-row dd p:last-child{border-bottom:1px solid var(--line)}
+  .sz-split .sz-left .sz-row p b{font-size:clamp(15px,1.3vw,19px);margin:0}
+  .sz-split .sz-left .pdf-dl .btn{min-height:64px}
+}
