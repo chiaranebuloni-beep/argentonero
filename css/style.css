@@ -1696,3 +1696,6 @@ body{overflow-x:clip!important}
 .cu-hero ~ section.custom .custom-grid>*{margin-top:0;margin-bottom:0}
 /* il + finale serve solo al nastro che scorre su telefono */
 @media (min-width:761px){.vE-line .vE-end{display:none}}
+/* Testo newsletter su due righe */
+.footer.ft2 p.ft-lead{max-width:none;font-size:clamp(11px,.85vw,13px);letter-spacing:0;text-wrap:balance}
+@media (min-width:1001px){.ft2 .ft-grid,.ft-grid{grid-template-columns:2fr 1fr 1fr 1.1fr}}
