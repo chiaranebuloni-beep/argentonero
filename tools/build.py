@@ -163,6 +163,14 @@ featured = '''<!-- SU MISURA (anteprima): immagine a tutto schermo con il testo 
     <a class="btn" href="su-misura.html" data-i18n="c.more">Scopri come funziona →</a>
   </div>
 </section>
+<section class="cuf-paper">
+  <h3 data-i18n-html="cup.h">Hai in mente un pezzo<br>che non esiste ancora?</h3>
+  <ol>
+    <li><b>01</b><span data-i18n="c.s1">Ci racconti l'idea o mandi un riferimento</span></li>
+    <li><b>02</b><span data-i18n="c.s2">Disegniamo e approviamo insieme il progetto</span></li>
+    <li><b>03</b><span data-i18n="c.s3">Realizziamo a mano in Italia e spediamo</span></li>
+  </ol>
+</section>
 '''
 DETAIL = '''<!-- DETTAGLIO: lo scorrimento zooma su parti dell'anello e fa uscire le note -->
 <section class="detail dtz calm" id="dettaglio">
@@ -202,24 +210,20 @@ hero_e = """<section class="vE">
   <div class="vE-bg"><img src="assets/reference/ambientazione-mani.webp" alt="Mani che coprono il volto, con anelli in argento 925 e un bracciale a catena"></div>
   <div class="vE-line mono">
     <div class="vE-trk">
-    <a href="catalogo.html" data-i18n="ve.1">Scopri</a>
-    <a href="catalogo.html" data-i18n="ve.2">la collezione</a>
-    <span>:</span>
     <span data-i18n="ve.3">Fatto a mano in Italia</span>
     <span>+</span>
     <span data-i18n="ve.4">Argento 925</span>
     <span>+</span>
     <span data-i18n="ve.5">Nickel free</span>
+    <span class="vE-end">+</span>
     </div>
     <div class="vE-trk vE-dup" aria-hidden="true">
-    <a tabindex="-1" href="catalogo.html" data-i18n="ve.1">Scopri</a>
-    <a tabindex="-1" href="catalogo.html" data-i18n="ve.2">la collezione</a>
-    <span>:</span>
     <span data-i18n="ve.3">Fatto a mano in Italia</span>
     <span>+</span>
     <span data-i18n="ve.4">Argento 925</span>
     <span>+</span>
     <span data-i18n="ve.5">Nickel free</span>
+    <span class="vE-end">+</span>
     </div>
   </div>
   <div class="vE-bottom">
