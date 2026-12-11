@@ -1716,16 +1716,10 @@ body{overflow-x:clip!important}
   .cu-steps li{flex-direction:row;text-align:left;gap:18px;align-items:baseline;padding:16px 0}
   .cu-steps li+li{border-top:1px solid var(--line)}
 }
-
-/* Taglie: misuratore a tutta larghezza, sotto il metodo col filo e il PDF */
-.sizes.sz-split{grid-template-columns:minmax(0,1fr)!important;gap:40px}
-.sz-split .sz-right{grid-column:1;grid-row:1;position:static}
-.sz-split .sz-left{grid-column:1;grid-row:2}
-.sz-split .sz-tool{min-height:480px}
+/* Taglie: due colonne, istruzioni centrate sull'altezza del misuratore */
 @media (min-width:1001px){
-  .sz-split .sz-row{grid-template-columns:200px minmax(0,1fr)}
-  .sz-split .sz-row dd{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-  .sz-split .sz-row dd p{margin:0}
+  .sizes.sz-split{align-items:center}
+  .sz-split .sz-right{position:static}
+  .sz-split .sz-row{grid-template-columns:170px minmax(0,1fr)}
 }
-.sz-split .sz-left .pdf-dl{justify-content:center;margin:34px 0 0}
-@media (max-width:760px){.sz-split .sz-tool{min-height:0}}
+.sz-split .sz-left .pdf-dl .btn{width:100%;justify-content:center}
