@@ -110,9 +110,9 @@ const T = {
     'pp.rel':'Potrebbe piacerti','pp.size':'Misura anello (IT)','pp.size.ph':'es. 18','pp.care':'Cura del gioiello','pp.care.t':'Evita profumi e acqua salata, asciuga con un panno morbido e conserva il gioiello nel suo packaging. L\'argento anticato non va lucidato con prodotti abrasivi.',
     'pp.ship':'Spedizione e taglie','pp.ship.t':'Spediamo in Italia e nel mondo, in packaging firmato Argento Nero. Ogni anello si realizza nella tua misura senza costi extra.','pp.notfound':'Prodotto non trovato.','pp.back':'← Torna al catalogo',
     'cnt.one':'1 creazione','cnt.n':' creazioni',
-    'cu.tag':'[Raccontaci l\'idea]','cu.h':'Il tuo gioiello comincia qui','cu.p':'Compila i campi: ti apriamo WhatsApp con il messaggio già pronto. Puoi allegare disegni e foto di riferimento direttamente nella chat.',
+    'cu.tag':'[Raccontaci l\'idea]','cu.h':'Il tuo gioiello comincia qui','cu.p':'Compila e ti apriamo WhatsApp con il messaggio già pronto.',
     'cu.type':'Che cosa vuoi creare?','cu.o1':'Anello','cu.o2':'Fede','cu.o3':'Collana o catena','cu.o4':'Altro','cu.metal':'Materiale','cu.m1':'Argento 925','cu.m2':'Bronzo',
-    'cu.size':'Misura','cu.sizehelp':'Non conosci la tua misura? Scoprila con la guida →','cu.stone':'Pietra o dettagli','cu.stone.ph':'es. labradorite, incisione, teschio…','cu.idea':'La tua idea','cu.idea.ph':'Descrivi simboli, stile, riferimenti…','cu.send':'Invia su WhatsApp',
+    'cu.size':'Misura','cu.sizehelp':'Non la sai? Guida alle taglie →','cu.stone':'Pietra o dettagli','cu.stone.ph':'es. labradorite, incisione, teschio…','cu.idea':'La tua idea','cu.idea.ph':'Simboli, pietre, materiale, riferimenti…','cu.send':'Invia su WhatsApp',
     'wa.generic':'Ciao Argento Nero, vorrei qualche informazione.','wa.custom':'Ciao Argento Nero, vorrei realizzare un gioiello su misura.',
     'z.table':'Tabella completa',
     'ab2.p3':'Il nostro stile unisce l\'iconografia gotica all\'energia rock, con una regola: semplicità e immediatezza. Niente fronzoli, solo segni che si riconoscono al primo sguardo.',
@@ -191,9 +191,9 @@ const T = {
     'pp.rel':'You may also like','pp.size':'Ring size (IT)','pp.size.ph':'e.g. 18','pp.care':'Jewelry care','pp.care.t':'Avoid perfume and salt water, dry with a soft cloth and store the jewel in its packaging. Antique silver should not be polished with abrasive products.',
     'pp.ship':'Shipping and sizes','pp.ship.t':'We ship in Italy and worldwide, in signature Argento Nero packaging. Every ring is made in your size at no extra cost.','pp.notfound':'Product not found.','pp.back':'← Back to catalog',
     'cnt.one':'1 creation','cnt.n':' creations',
-    'cu.tag':'[Tell us your idea]','cu.h':'Your jewel starts here','cu.p':'Fill in the fields: we open WhatsApp with the message ready. You can attach drawings and reference photos right in the chat.',
+    'cu.tag':'[Tell us your idea]','cu.h':'Your jewel starts here','cu.p':'Fill it in and we open WhatsApp with your message ready.',
     'cu.type':'What do you want to create?','cu.o1':'Ring','cu.o2':'Band','cu.o3':'Necklace or chain','cu.o4':'Other','cu.metal':'Material','cu.m1':'925 silver','cu.m2':'Bronze',
-    'cu.size':'Size','cu.sizehelp':'Don\'t know your size? Find it with the guide →','cu.stone':'Stone or details','cu.stone.ph':'e.g. labradorite, engraving, skull…','cu.idea':'Your idea','cu.idea.ph':'Describe symbols, style, references…','cu.send':'Send on WhatsApp',
+    'cu.size':'Size','cu.sizehelp':'Not sure? Size guide →','cu.stone':'Stone or details','cu.stone.ph':'e.g. labradorite, engraving, skull…','cu.idea':'Your idea','cu.idea.ph':'Symbols, stones, metal, references…','cu.send':'Send on WhatsApp',
     'wa.generic':'Hi Argento Nero, I would like some information.','wa.custom':'Hi Argento Nero, I would like a custom piece.',
     'z.table':'Full chart',
     'ab2.p3':'Our style blends gothic iconography with rock energy, with one rule: simplicity and immediacy. No frills, just signs you recognise at first glance.',
@@ -458,11 +458,10 @@ function sizeUpdate() {
 on('#cuForm', 'submit', e => {
   e.preventDefault();
   const sel = id => { const s = $(id); return s.options[s.selectedIndex].textContent; };
-  const L = lang === 'it' ? ['Ciao Argento Nero, vorrei un gioiello su misura.', 'Tipo', 'Materiale', 'Misura', 'Pietra/dettagli', 'Idea'] : ['Hi Argento Nero, I would like a custom jewel.', 'Type', 'Material', 'Size', 'Stone/details', 'Idea'];
-  const lines = [L[0], `${L[1]}: ${sel('#cuType')}`, `${L[2]}: ${sel('#cuMetal')}`];
-  if ($('#cuSize').value.trim()) lines.push(`${L[3]}: ${$('#cuSize').value.trim()}`);
-  if ($('#cuStone').value.trim()) lines.push(`${L[4]}: ${$('#cuStone').value.trim()}`);
-  if ($('#cuIdea').value.trim()) lines.push(`${L[5]}: ${$('#cuIdea').value.trim()}`);
+  const L = lang === 'it' ? ['Ciao Argento Nero, vorrei un gioiello su misura.', 'Tipo', 'Misura', 'Idea'] : ['Hi Argento Nero, I would like a custom jewel.', 'Type', 'Size', 'Idea'];
+  const lines = [L[0], `${L[1]}: ${sel('#cuType')}`];
+  if ($('#cuSize').value.trim()) lines.push(`${L[2]}: ${$('#cuSize').value.trim()}`);
+  if ($('#cuIdea').value.trim()) lines.push(`${L[3]}: ${$('#cuIdea').value.trim()}`);
   window.open(waLink(lines.join('\n')), '_blank', 'noopener');
 });
 

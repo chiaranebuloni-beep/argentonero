@@ -19,7 +19,7 @@ about = between('<!-- CHI SIAMO', '<!-- CATALOGO')
 custom = between('<!-- SU MISURA', '<!-- TAGLIE')
 taglie = between('<!-- TAGLIE', '<!-- VIDEO')
 video = between('<!-- VIDEO', '<!-- FAQ')
-taglie = taglie.replace('<h2 class="d-title" data-i18n="z.title">Guida alle taglie</h2>', '', 1).replace('<!--PDF-->', '''<div class="pdf-dl"><a class="btn" data-pdf href="assets/downloads/guida-taglie-argento-nero-it.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-i18n="z.pdf">Scarica la guida stampabile (PDF)</span></a><p class="mono" data-i18n="z.pdfnote">Stampa al 100% · misuratore di cerchi, striscia e tabella</p></div>''', 1)
+taglie = taglie.replace('<h2 class="d-title" data-i18n="z.title">Guida alle taglie</h2>', '', 1).replace('<!--PDF-->', '''<div class="pdf-dl"><a class="btn" data-pdf href="assets/downloads/guida-taglie-argento-nero-it.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-i18n="z.pdf">Scarica la guida stampabile (PDF)</span></a></div>''', 1)
 faq = between('<!-- FAQ', '</main>')
 
 # i link a pagine vere
@@ -347,28 +347,30 @@ prodotto = '''<section class="pp-sec page-top">
 page('prodotto.html', 'Prodotto | Argento Nero', 'Scheda prodotto Argento Nero: gioiello in argento 925 fatto a mano in Italia.', prodotto, cls='sub product')
 
 # ---------- SU MISURA ----------
-form = '''<section class="cu-form-sec">
+form = '''<section class="cu-form-sec cu-slim">
   <div class="cu-wrap">
     <div>
-      <p class="mono" data-i18n="cu.tag">[Raccontaci l'idea]</p>
       <h2 class="d-title" data-i18n="cu.h">Il tuo gioiello comincia qui</h2>
-      <p class="c-text" data-i18n="cu.p">Compila i campi: ti apriamo WhatsApp con il messaggio già pronto. Puoi allegare disegni e foto di riferimento direttamente nella chat.</p>
+      <p class="c-text" data-i18n="cu.p">Compila e ti apriamo WhatsApp con il messaggio già pronto.</p>
     </div>
     <form class="cu-form" id="cuForm">
       <label><span class="mono" data-i18n="cu.type">Che cosa vuoi creare?</span>
         <select id="cuType"><option value="ring" data-i18n="cu.o1">Anello</option><option value="band" data-i18n="cu.o2">Fede</option><option value="neck" data-i18n="cu.o3">Collana o catena</option><option value="other" data-i18n="cu.o4">Altro</option></select></label>
-      <label><span class="mono" data-i18n="cu.metal">Materiale</span>
-        <select id="cuMetal"><option value="ag" data-i18n="cu.m1">Argento 925</option><option value="br" data-i18n="cu.m2">Bronzo</option></select></label>
-      <label><span class="mono" data-i18n="cu.size">Misura (se la conosci)</span><input id="cuSize" type="text" placeholder="es. 18"><a class="cu-help mono" href="taglie.html" data-i18n="cu.sizehelp">Non conosci la tua misura? Scoprila con la guida →</a></label>
-      <label><span class="mono" data-i18n="cu.stone">Pietra o dettagli</span><input id="cuStone" type="text" data-i18n-ph="cu.stone.ph"></label>
+      <label><span class="mono" data-i18n="cu.size">Misura (se la conosci)</span><input id="cuSize" type="text" placeholder="es. 18"><a class="cu-help mono" href="taglie.html" data-i18n="cu.sizehelp">Non la sai? Guida alle taglie →</a></label>
       <label class="full"><span class="mono" data-i18n="cu.idea">La tua idea</span><textarea id="cuIdea" rows="5" data-i18n-ph="cu.idea.ph"></textarea></label>
       <button class="btn full" type="submit" data-i18n="cu.send">Invia su WhatsApp</button>
     </form>
   </div>
 </section>
 '''
-custom_page = custom.replace('id="waCustom"', 'data-wa="wa.custom"')
-custom_page = re.sub(r'\s*<p class="mono" data-i18n="c.tag">.*?</h2>', '', custom_page, count=1, flags=re.S)
+custom_page = '''<section class="cu-steps" id="su-misura">
+  <ol>
+    <li><b class="mono">01</b><span data-i18n="c.s1">Ci racconti l'idea o mandi un riferimento</span></li>
+    <li><b class="mono">02</b><span data-i18n="c.s2">Disegniamo e approviamo insieme il progetto</span></li>
+    <li><b class="mono">03</b><span data-i18n="c.s3">Realizziamo a mano in Italia e spediamo</span></li>
+  </ol>
+</section>
+'''
 su_hero = '''<section class="cs-hero cu-hero">
   <img class="cs-bg" src="assets/reference/ambientazione-su-misura-disegno.webp" alt="Anello in argento 925 con rilievo di due mani, accanto al suo disegno tecnico a matita con misure e dettagli">
   <div class="cs-txt">
