@@ -244,9 +244,33 @@ hero_e = """<section class="vE">
 </section>
 
 """
+POPUP = """<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popH" hidden>
+  <div class="pop-bd" data-pop-close></div>
+  <div class="pop-box">
+    <button class="pop-x" type="button" data-pop-close data-i18n-aria="pop.close" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="pop-img"><img src="assets/reference/ambientazione-spine-anelli.webp" alt="Ramo di spine con anelli in argento" loading="lazy"></div>
+    <div class="pop-txt">
+      <span class="pop-tag mono" data-i18n="pop.tag">[Newsletter]</span>
+      <h2 id="popH" data-i18n-html="pop.h">Entra nel mondo<br>Argento Nero</h2>
+      <p data-i18n="pop.p">Novità, nuovi pezzi e anteprime dei lavori su misura, prima di tutti. Niente spam, solo argento.</p>
+      <form class="pop-form" novalidate>
+        <input type="email" name="email" required autocomplete="email" data-i18n-ph="pop.ph" placeholder="La tua email" aria-label="Email">
+        <label class="pop-ck"><input type="checkbox" name="consent_email" required><span data-i18n="pop.c1">Voglio ricevere email di Argento Nero. Puoi disiscriverti quando vuoi.</span></label>
+        <label class="pop-ck"><input type="checkbox" name="consent_wa" class="pop-wa"><span data-i18n="pop.c2">Voglio ricevere anche su WhatsApp aggiornamenti sul mio ordine e novità.</span></label>
+        <input type="tel" name="phone" class="pop-tel" autocomplete="tel" data-i18n-ph="pop.tel" placeholder="Numero WhatsApp" aria-label="WhatsApp" hidden>
+        <p class="pop-legal" data-i18n-html="pop.legal">Leggi la <a href="https://www.argentonero.shop/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> e la <a href="https://www.argentonero.shop/about-1" target="_blank" rel="noopener">Cookie Policy</a>.</p>
+        <button type="submit" class="mono" data-i18n="pop.btn">Iscriviti</button>
+      </form>
+      <p class="pop-ok mono" data-i18n="pop.ok">Grazie, ci sei dentro. A presto.</p>
+      <button class="pop-no mono" type="button" data-pop-close data-i18n="pop.no">No, grazie</button>
+    </div>
+  </div>
+</div>
+"""
+
 page('index.html', 'Argento Nero | Gioielli in argento 925 fatti a mano in Italia',
      'Argento Nero crea anelli, fedi e collane in argento 925 fatti a mano in Italia, nickel free, con pietre naturali. Stile gotico e rock, realizzazioni su misura.',
-     hero_e + PHRASE + ed2 + BESTSELLER + DETAIL + featured, cls='home')
+     hero_e + PHRASE + ed2 + BESTSELLER + DETAIL + featured + POPUP, cls='home')
 
 # ---------- 4 PROPOSTE PER LA HERO (pagine separate: la home non cambia) ----------
 PROPBAR = """<nav class="prop-bar mono" aria-label="Proposte">
