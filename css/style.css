@@ -1778,3 +1778,14 @@ body{overflow-x:clip!important}
 .sz-split .sz-cal .cal-bar{border-color:#0a0a0a;background:rgba(10,10,10,.1)}
 .sz-split .sz-cal.todo .cal-bar{border-color:#e9e6e4;background:rgba(233,230,228,.18)}
 .sz-cal .cal-bar{border-radius:50%;margin:10px auto 14px;box-sizing:border-box;max-width:none}
+/* misuratore in 2 passaggi */
+#szTool[data-step="1"] .s2,#szTool[data-step="2"] .s1{display:none}
+#szTool[data-step="1"] .sz-out{display:none}
+.sz-step{display:flex;flex-direction:column;gap:14px;flex:1}
+.sz-step .sz-help{margin:0;color:#444}
+.sz-step.s1 .cal-bar{border-color:#0a0a0a;background:rgba(10,10,10,.1);margin:6px auto}
+.sz-next{width:100%;justify-content:center}
+.sz-redo{align-self:flex-start;background:none;border:0;border-bottom:1px solid currentColor;color:#444;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 2px;cursor:pointer}
+.sz-redo:hover{color:#0a0a0a}
+.sz-step.s1 .cal-bar{border-radius:50%;box-sizing:border-box;max-width:none;flex:none}
+.sz-step.s1 .cal-bar{background:transparent;border:2px solid #0a0a0a}

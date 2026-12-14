@@ -92,7 +92,7 @@ const T = {
     's4.tag':'[Ogni giorno]','s4.title':'Fedi e dettagli da non togliere mai','s4.text':'Fedine e collane sottili, resistenti e anallergiche, da portare tutti i giorni.',
     'st.full':'Ogni anello è un segno. Argento Nero nasce dall\'incontro tra l\'iconografia gotica e l\'energia del rock. Ogni pezzo è modellato a mano in Italia, in argento 925 anticato. Metallo che racconta, pietre con venature uniche, nessuna produzione in serie.',
     'seal':'Scrivici su WhatsApp · Scrivici su WhatsApp · ',
-    'z.d':'Metti sopra il tuo anello e misuralo','z.dhelp':'Appoggia l\'anello sullo schermo e muovi il cursore finché il cerchio coincide con l\'interno dell\'anello.','z.cal':'Prima calibra lo schermo (una volta sola)','z.calp':'Ogni schermo è diverso: senza questo passaggio la misura non è reale. Appoggia una moneta da 2 euro sullo schermo e muovi il cursore finché il cerchio è grande quanto la moneta.','z.res':'Misura italiana','z.circ':'Circonferenza mm',
+    'z.d':'2. Metti sopra il tuo anello e misuralo','z.dhelp':'Appoggia l\'anello sullo schermo e muovi il cursore finché il cerchio coincide con l\'interno dell\'anello.','z.cal':'1. Calibra lo schermo con una moneta da 2 euro','z.next':'Fatto, continua','z.redo':'Ricalibra lo schermo','z.calp':'Serve una volta sola e rende il cerchio della misura esatto sul tuo schermo. Appoggia una moneta da 2 euro sul cerchio e muovi il cursore finché il bordo della moneta coincide con quello del cerchio.','z.res':'Misura italiana','z.circ':'Circonferenza mm',
     'z.a.p':'Prendi un anello che porti già sulla stessa mano e dito. Misura il diametro interno in millimetri e muovi il cursore.',
     'z.b.p':'Avvolgi un filo attorno al dito, segna il punto di chiusura e misura la lunghezza: è la circonferenza. Dividila per 3,14 per avere il diametro.',
     'z.c.t':'Dicci la misura','z.c.p':'Indicala nell\'ordine o scrivici su WhatsApp. Realizziamo ogni taglia senza costi extra.',
@@ -173,7 +173,7 @@ const T = {
     's4.tag':'[Everyday]','s4.title':'Bands and details you never take off','s4.text':'Slim bands and necklaces, durable and hypoallergenic, made to wear every day.',
     'st.full':'Every ring is a sign. Argento Nero was born where gothic iconography meets the energy of rock. Every piece is shaped by hand in Italy, in antique 925 silver. Metal that tells a story, stones with unique veining, no mass production.',
     'seal':'Message us on WhatsApp · Message us on WhatsApp · ',
-    'z.d':'Put your ring on the screen and measure it','z.dhelp':'Place your ring on the screen and move the slider until the circle matches the inside of the ring.','z.cal':'First calibrate your screen (one time)','z.calp':'Every screen is different: without this step the size is not real. Place a 2 euro coin on the screen and move the slider until the circle is the same size as the coin.','z.res':'Italian size','z.circ':'Circumference mm',
+    'z.d':'2. Put your ring on the screen and measure it','z.dhelp':'Place your ring on the screen and move the slider until the circle matches the inside of the ring.','z.cal':'1. Calibrate your screen with a 2 euro coin','z.next':'Done, continue','z.redo':'Recalibrate screen','z.calp':'One time only: it makes the measuring circle exact on your screen. Place a 2 euro coin on the circle and move the slider until the edge of the coin matches the edge of the circle.','z.res':'Italian size','z.circ':'Circumference mm',
     'z.a.p':'Take a ring you already wear on the same hand and finger. Measure the inner diameter in millimeters and move the slider.',
     'z.b.p':'Wrap a string around your finger, mark where it closes and measure the length: that is the circumference. Divide it by 3.14 to get the diameter.',
     'z.c.t':'Tell us your size','z.c.p':'Add it to your order or message us on WhatsApp. We make every size at no extra cost.',
@@ -433,12 +433,14 @@ function renderSizes() {
 let pxmm = (matchMedia('(pointer:coarse)').matches && innerWidth < 800) ? 6.1 : 3.78;
 let calDone = false;
 try { const s = parseFloat(localStorage.getItem('an-pxmm')); if (s > 2 && s < 10) { pxmm = s; calDone = true; } } catch (e) {}
-{ const cd = $('#szCal'); if (cd && calDone) cd.removeAttribute('open'); if (cd) cd.classList.toggle('todo', !calDone); }
+{ const t = $('#szTool'); if (t) t.dataset.step = calDone ? '2' : '1'; }
 function calUpdate() {
   const bar = $('#calBar'); if (bar) bar.style.width = bar.style.height = (25.75 * pxmm) + 'px';
   const r = $('#calRange'); if (r) r.value = pxmm;
 }
-on('#calRange', 'input', e => { pxmm = parseFloat(e.target.value); const cd = $('#szCal'); if (cd) cd.classList.remove('todo'); try { localStorage.setItem('an-pxmm', pxmm); } catch (er) {} calUpdate(); sizeUpdate(); });
+on('#calRange', 'input', e => { pxmm = parseFloat(e.target.value); try { localStorage.setItem('an-pxmm', pxmm); } catch (er) {} calUpdate(); sizeUpdate(); });
+on('#calNext', 'click', () => { try { localStorage.setItem('an-pxmm', pxmm); } catch (er) {} $('#szTool').dataset.step = '2'; sizeUpdate(); });
+on('#calRedo', 'click', () => { $('#szTool').dataset.step = '1'; calUpdate(); });
 function sizeUpdate() {
   calUpdate();
   const d = parseFloat($('#dia').value), c = d * Math.PI;
