@@ -48,13 +48,11 @@ HEAD = '''<!doctype html>
 </head>
 <body data-page="{page}" class="{cls}">
 <div class="preloader" id="preloader" aria-hidden="true">
-  <div class="pl-half pl-top"></div><div class="pl-half pl-bot"></div>
   <img class="pl-thorn" src="assets/reference/spine-cut-v.png" alt="">
-  <div class="pl-content">
-    <img class="pl-logo" src="assets/brand/logo.png" alt="">
-    <div class="pl-foot">
-      <span class="pl-bar"><i class="pl-barfill"></i></span>
-    </div>
+  <div class="pl-inner">
+    <img class="pl-seed" src="assets/brand/logo.png" alt="">
+    <div class="pl-line"><i class="pl-linefill"></i></div>
+    <span class="pl-cnt">000</span>
   </div>
 </div>
 

@@ -1793,3 +1793,14 @@ body{overflow-x:clip!important}
 .pl-content .pl-foot{justify-content:center;padding-bottom:6px}
 .pl-bar{display:block;width:min(70vw,420px);height:6px;border:1px solid rgba(233,230,228,.55);background:#000;overflow:hidden}
 .pl-barfill{display:block;height:100%;width:0;background:#fff}
+/* ===== caricamento in stile Floema: logo che si svela, filo sottile, numero piccolo, poi tutto sale ===== */
+.preloader{background:#050505!important;display:grid!important;place-items:center;transition:clip-path .9s cubic-bezier(.87,0,.13,1)!important;clip-path:inset(0 0 0 0)}
+.no-pre .preloader{display:none!important}
+.preloader.out{clip-path:inset(0 0 100% 0)}
+.pl-inner{display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .35s,transform .35s}
+.preloader.out .pl-inner{opacity:0;transform:translateY(-20px)}
+.pl-seed{width:min(34vw,128px);height:auto;clip-path:inset(100% 0 0 0)}
+.pl-line{width:160px;height:1px;background:rgba(233,230,228,.25)}
+.pl-linefill{display:block;height:100%;width:100%;background:#e9e6e4;transform:scaleX(0);transform-origin:left}
+.pl-cnt{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:#8a8586}
+.pl-inner{position:relative;z-index:1}
