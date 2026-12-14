@@ -203,6 +203,12 @@ BESTSELLER = '''<!-- BEST SELLER -->
 </section>
 
 '''
+RING3D = '''<!-- ANELLO 3D CHE RUOTA -->
+<section class="ring3d" id="ring3d" aria-label="Fede piccola pallinata in 3D">
+  <div class="r3-stick"><div class="r3-stage" id="r3"></div></div>
+</section>
+
+'''
 # ---------- HERO "E": come la reference (riga centrale spaziata, nome grande in basso a sinistra) ----------
 hero_e = """<section class="vE">
   <div class="vE-bg"><img src="assets/reference/ambientazione-mani.webp" alt="Mani che coprono il volto, con anelli in argento 925 e un bracciale a catena"></div>
@@ -239,7 +245,7 @@ hero_e = """<section class="vE">
 """
 page('index.html', 'Argento Nero | Gioielli in argento 925 fatti a mano in Italia',
      'Argento Nero crea anelli, fedi e collane in argento 925 fatti a mano in Italia, nickel free, con pietre naturali. Stile gotico e rock, realizzazioni su misura.',
-     hero_e + PHRASE + ed2 + BESTSELLER + DETAIL + featured, cls='home')
+     hero_e + PHRASE + ed2 + BESTSELLER + RING3D + DETAIL + featured, cls='home')
 
 # ---------- 4 PROPOSTE PER LA HERO (pagine separate: la home non cambia) ----------
 PROPBAR = """<nav class="prop-bar mono" aria-label="Proposte">

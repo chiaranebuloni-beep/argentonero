@@ -54,3 +54,34 @@ export function mount(el, url) {
     }
   };
 }
+
+/* Anello fermo al centro che ruota su se stesso mentre si scorre la pagina. */
+export function mountScroll(el, url, getAngle) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.setClearColor(0x000000, 0);
+  el.appendChild(renderer.domElement);
+  renderer.domElement.style.cssText = 'width:100%;height:100%;display:block';
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2, 3, 4); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(26, 1, 0.001, 10);
+  const pivot = new THREE.Group(); scene.add(pivot);
+  const resize = () => { const w = el.clientWidth || 400, h = el.clientHeight || 400; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(el); resize();
+  new GLTFLoader().load(url, gltf => {
+    const obj = gltf.scene; pivot.add(obj);
+    const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    obj.position.sub(c);
+    const r = Math.max(size.x, size.y, size.z);
+    const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), dist = (r / 2) / Math.min(tv, tv * camera.aspect) * 1.3;
+    camera.position.set(0, dist * 0.16, dist); camera.lookAt(0, 0, 0);
+  });
+  let alive = true, raf = 0, shown = 0;
+  const loop = () => { if (!alive) return; const t = getAngle(); shown += (t - shown) * 0.12; pivot.rotation.y = shown; renderer.render(scene, camera); raf = requestAnimationFrame(loop); };
+  loop();
+  return { destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove(); } };
+}
