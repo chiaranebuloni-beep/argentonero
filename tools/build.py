@@ -163,11 +163,12 @@ featured = '''<!-- SU MISURA (anteprima): immagine a tutto schermo con il testo 
 </section>
 <section class="cuf-paper">
   <h3 data-i18n-html="cup.h">Hai in mente un pezzo<br>che non esiste ancora?</h3>
-  <ol>
+  <div class="cup-r"><ol>
     <li><b>01</b><span data-i18n="c.s1">Ci racconti l'idea o mandi un riferimento</span></li>
     <li><b>02</b><span data-i18n="c.s2">Disegniamo e approviamo insieme il progetto</span></li>
     <li><b>03</b><span data-i18n="c.s3">Realizziamo a mano in Italia e spediamo</span></li>
   </ol>
+  <a class="cup-cta mono" href="su-misura.html"><span data-i18n="cup.cta">Personalizza il tuo gioiello</span><i aria-hidden="true">→</i></a></div>
 </section>
 '''
 DETAIL = '''<!-- DETTAGLIO: lo scorrimento zooma su parti dell'anello e fa uscire le note -->
@@ -245,7 +246,7 @@ hero_e = """<section class="vE">
 """
 page('index.html', 'Argento Nero | Gioielli in argento 925 fatti a mano in Italia',
      'Argento Nero crea anelli, fedi e collane in argento 925 fatti a mano in Italia, nickel free, con pietre naturali. Stile gotico e rock, realizzazioni su misura.',
-     hero_e + PHRASE + ed2 + BESTSELLER + RING3D + DETAIL + featured, cls='home')
+     hero_e + PHRASE + ed2 + BESTSELLER + DETAIL + featured, cls='home')
 
 # ---------- 4 PROPOSTE PER LA HERO (pagine separate: la home non cambia) ----------
 PROPBAR = """<nav class="prop-bar mono" aria-label="Proposte">

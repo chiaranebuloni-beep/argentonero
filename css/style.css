@@ -1812,3 +1812,7 @@ body{overflow-x:clip!important}
 .r3-stick{position:sticky;top:0;height:100vh;display:grid;place-items:center}
 .r3-stage{width:min(86vw,560px);height:min(78vh,680px)}
 @media (prefers-reduced-motion:reduce){.ring3d{height:100vh}}
+.cup-cta{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding:20px 22px;background:#0a0a0a;color:#f1efee;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .25s}
+.cup-cta i{font-style:normal;font-size:20px;transition:transform .25s}
+.cup-cta:hover{background:#2a2a2a}
+.cup-cta:hover i{transform:translateX(6px)}
