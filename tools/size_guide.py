@@ -9,7 +9,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 out_dir = root / 'assets' / 'downloads'
 out_dir.mkdir(parents=True, exist_ok=True)
 chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-zentras = (root / 'assets' / 'fonts' / 'Zentras.ttf').as_uri()
+zentras = (root / 'assets' / 'fonts' / 'Zentras-DE.ttf').as_uri()
 logo = (root / 'assets' / 'brand' / 'logo.png').as_uri()
 
 T = {
@@ -37,11 +37,23 @@ T = {
    it_scale='IT size', mm_scale='circumference (mm)',
    table='[Full chart]', cols=['IT size', 'Diameter mm', 'Circ. mm', 'US'],
    foot='925 silver · Handmade in Italy · Nickel free', contact='argentonero.shop', page='Page'),
+ 'de': dict(lang='de', file='guida-taglie-argento-nero-de.pdf', title='Ring-<br>größentabelle', tag='[Argento Nero · Schmuck aus 925er Silber]',
+   sub='Finde deine Ringgröße in zwei Minuten. Wir fertigen jede Größe auf Anfrage ohne Aufpreis.',
+   steps=[('Ein Ring, der passt', 'Nimm einen Ring, den du an derselben Hand und demselben Finger trägst. Lege ihn auf den Kreismesser auf Seite 1: Sein Innenrand muss mit einem Kreis übereinstimmen.'),
+          ('Oder nimm den Streifen', 'Schneide den Streifen unten aus, wickle ihn um den Finger, markiere, wo er sich schließt, und lies die Größe auf der Skala ab.'),
+          ('Sag uns deine Größe', 'Gib sie bei der Bestellung an oder schreib uns auf WhatsApp. Wenn du zwischen zwei Größen liegst, wähle die größere.')],
+   gauge='[Kreismesser]', gauge_note='Lege den Ring auf den Kreis: Sein Innenrand muss mit der Linie übereinstimmen.',
+   scale='Maßstabsprüfung: Eine Kreditkarte muss mit diesem Rahmen übereinstimmen. In 100 % drucken, ohne „An Seite anpassen“.',
+   p2_title='Streifen<br>und Tabelle', strip='[Streifen zum Ausschneiden]',
+   strip_note='An der gestrichelten Linie ausschneiden. Wickle den Streifen um den Fingeransatz, markiere, wo er die Null trifft, und lies deine IT-Größe auf der oberen Skala ab. Miss am Abend, wenn die Finger größer sind.',
+   it_scale='Größe IT', mm_scale='Umfang (mm)',
+   table='[Komplette Tabelle]', cols=['Größe IT', 'Durchmesser mm', 'Umfang mm', 'US'],
+   foot='925er Silber · Handgefertigt in Italien · Nickelfrei', contact='argentonero.shop', page='Seite'),
 }
 
 def d_of(n): return (40 + n) / math.pi
 def us_of(n): return round(((d_of(n) - 11.63) / 0.8128) * 2) / 2
-def f1(x, lang): return f'{x:.1f}'.replace('.', ',' if lang == 'it' else '.')
+def f1(x, lang): return f'{x:.1f}'.replace('.', '.' if lang == 'en' else ',')
 
 ARROW = '<svg class="arr {c}" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.7" stroke-linecap="square"><path d="M5 21V7h14M14.5 2.5 19 7l-4.5 4.5"/></svg>'
 arrows = ''.join(ARROW.format(c=c) for c in ('tl', 'tr', 'bl', 'br'))
@@ -74,7 +86,7 @@ def strip_svg(t):
     return s
 
 def table_rows(lang, rng):
-    return ''.join(f'<tr><td class="it">{n}</td><td>{f1(d_of(n), lang)}</td><td>{40+n}</td><td>{str(us_of(n)).replace(".", "," if lang=="it" else ".")}</td></tr>' for n in rng)
+    return ''.join(f'<tr><td class="it">{n}</td><td>{f1(d_of(n), lang)}</td><td>{40+n}</td><td>{str(us_of(n)).replace(".", "." if lang=="en" else ",")}</td></tr>' for n in rng)
 
 def html(t):
     lang = t['lang']

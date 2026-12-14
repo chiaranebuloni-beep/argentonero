@@ -73,6 +73,7 @@ HEAD = '''<!doctype html>
     <div class="langsw" role="group" aria-label="Lingua / Language">
       <button type="button" data-lang="it" aria-label="Italiano">IT</button>
       <button type="button" data-lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="de" aria-label="Deutsch">DE</button>
     </div>
     <button class="cart" id="cartBtn" aria-label="Carrello"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-n" id="cartN">0</span></button>
   </div>
@@ -141,6 +142,7 @@ FOOT = '''
   </div>
 </footer>
 
+<script src="js/de.js?v=@@V@@"></script>
 <script src="js/main.js?v=@@V@@"></script>
 </body>
 </html>

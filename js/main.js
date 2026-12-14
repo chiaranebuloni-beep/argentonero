@@ -218,9 +218,17 @@ const T = {
   }
 };
 
+/* tedesco: dizionario e testi dei prodotti da js/de.js */
+if (window.DE) {
+  T.de = window.DE.t;
+  PRODUCTS.forEach(p => { const d = window.DE.p[p.id]; if (!d) return;
+    p.name.de = d.name; p.stone.de = d.stone; p.desc.de = d.desc;
+    if (d.size) { if (typeof p.size === 'object') p.size.de = d.size; } });
+} else { T.de = T.en; }
+
 const page = document.body.dataset.page;
 let lang = 'it', fCat = 'tutti', fTheme = 'tutti', cart = 0;
-try { lang = localStorage.getItem('an-lang') || 'it'; cart = +sessionStorage.getItem('an-cart') || 0; } catch (e) {}
+try { lang = localStorage.getItem('an-lang') || 'it'; if (!['it', 'en', 'de'].includes(lang)) lang = 'it'; cart = +sessionStorage.getItem('an-cart') || 0; } catch (e) {}
 const qs = new URLSearchParams(location.search);
 fCat = qs.get('cat') || 'tutti'; fTheme = qs.get('t') || 'tutti';
 if (fCat === 'fedi') { fCat = 'anelli'; fTheme = 'fedi'; }
@@ -229,11 +237,13 @@ if (fTheme === 'quotidiano') fTheme = 'tutti';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const on = (s, ev, fn) => { const el = $(s); if (el) el.addEventListener(ev, fn); };
-const tr = k => T[lang][k];
+const LOC = {it:'it-IT', en:'en-US', de:'de-DE'}, DEC = lang => lang === 'en' ? '.' : ',';
+const pick = (o, it, en, de) => ({it, en, de})[lang];
+const tr = k => { const v = T[lang][k]; return v != null ? v : T.en[k]; };
 const catLabel = c => ({anelli:'cat.ring', fedi:'cat.band', collane:'cat.neck'}[c]);
 const label = p => p.theme.includes('fedi') ? 'cat.band' : catLabel(p.cat);
-const eur = n => '€ ' + n.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US');
-const txt = v => typeof v === 'string' ? v : v[lang];
+const eur = n => '€ ' + n.toLocaleString(LOC[lang]);
+const txt = v => typeof v === 'string' ? v : (v[lang] != null ? v[lang] : v.en);
 const img = (p, i) => `assets/products-cut/${p.folder}/${i + 1}.png?v=2`;
 const waLink = msg => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
@@ -252,7 +262,7 @@ function applyI18n() {
   $$('[data-i18n-html]').forEach(e => { e.innerHTML = tr(e.dataset.i18nHtml); });
   $$('[data-i18n-ph]').forEach(e => { e.placeholder = tr(e.dataset.i18nPh) || ''; });
   $$('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', tr(e.dataset.i18nAria) || ''); });
-  $$('.sealText').forEach(e => { e.textContent = lang === 'it' ? 'Scrivici su WhatsApp · Scrivici su WhatsApp · ' : 'Message us on WhatsApp · Message us on WhatsApp · '; });
+  $$('.sealText').forEach(e => { e.textContent = pick(0, 'Scrivici su WhatsApp · Scrivici su WhatsApp · ', 'Message us on WhatsApp · Message us on WhatsApp · ', 'Schreib uns auf WhatsApp · Schreib uns auf WhatsApp · '); });
   $$('[data-wa]').forEach(a => { a.href = waLink(tr(a.dataset.wa)); });
   $$('[data-count]').forEach(e => { e.textContent = '(' + PRODUCTS.filter(p => p.cat === e.dataset.count).length + ')'; });
   $$('[data-pdf]').forEach(a => { a.href = `assets/downloads/guida-taglie-argento-nero-${lang}.pdf`; });
@@ -406,9 +416,9 @@ function renderProduct() {
   $('#ppAdd').addEventListener('click', () => { cart++; try { sessionStorage.setItem('an-cart', cart); } catch (e) {} $('#cartN').textContent = cart; });
   $('#ppWa').addEventListener('click', () => {
     const sz = $('#ppSize') && $('#ppSize').value.trim();
-    $('#ppWa').href = waLink((lang === 'it' ? 'Ciao, vorrei info su: ' : 'Hi, I would like info about: ') + txt(p.name) + (sz ? (lang === 'it' ? ` (misura ${sz})` : ` (size ${sz})`) : ''));
+    $('#ppWa').href = waLink(pick(0, 'Ciao, vorrei info su: ', 'Hi, I would like info about: ', 'Hallo, ich hätte gern Infos zu: ') + txt(p.name) + (sz ? pick(0, ` (misura ${sz})`, ` (size ${sz})`, ` (Größe ${sz})`) : ''));
   });
-  $('#ppWa').href = waLink((lang === 'it' ? 'Ciao, vorrei info su: ' : 'Hi, I would like info about: ') + txt(p.name));
+  $('#ppWa').href = waLink(pick(0, 'Ciao, vorrei info su: ', 'Hi, I would like info about: ', 'Hallo, ich hätte gern Infos zu: ') + txt(p.name));
   $$('.acc .qa button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('on')));
   const rel = PRODUCTS.filter(x => x.id !== p.id).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
   $('#related').innerHTML = rel.map(card).join('');
@@ -427,7 +437,7 @@ function renderSizes() {
   let r = '';
   for (let n = 8; n <= 30; n++) {
     const c = 40 + n, d = c / Math.PI, us = Math.round(((d - 11.63) / 0.8128) * 2) / 2;
-    r += `<tr data-it="${n}"><td class="it">${n}</td><td>${d.toFixed(1).replace('.', lang === 'it' ? ',' : '.')}</td><td>${c}</td><td>${String(us).replace('.', lang === 'it' ? ',' : '.')}</td></tr>`;
+    r += `<tr data-it="${n}"><td class="it">${n}</td><td>${d.toFixed(1).replace('.', DEC(lang))}</td><td>${c}</td><td>${String(us).replace('.', DEC(lang))}</td></tr>`;
   }
   $('#sizeRows').innerHTML = r;
 }
@@ -445,7 +455,7 @@ on('#calRedo', 'click', () => { $('#szTool').dataset.step = '1'; calUpdate(); })
 function sizeUpdate() {
   calUpdate();
   const d = parseFloat($('#dia').value), c = d * Math.PI;
-  const f = (n, k = 1) => n.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', {minimumFractionDigits: k, maximumFractionDigits: k});
+  const f = (n, k = 1) => n.toLocaleString(LOC[lang], {minimumFractionDigits: k, maximumFractionDigits: k});
   $('#outIT').textContent = Math.round(c - 40);
   $('#outD').textContent = f(d); $('#outC').textContent = f(c);
   const px = d * pxmm;
@@ -463,7 +473,7 @@ function sizeUpdate() {
 on('#cuForm', 'submit', e => {
   e.preventDefault();
   const sel = id => { const s = $(id); return s.options[s.selectedIndex].textContent; };
-  const L = lang === 'it' ? ['Ciao Argento Nero, vorrei un gioiello su misura.', 'Tipo', 'Misura', 'Idea'] : ['Hi Argento Nero, I would like a custom jewel.', 'Type', 'Size', 'Idea'];
+  const L = pick(0, ['Ciao Argento Nero, vorrei un gioiello su misura.', 'Tipo', 'Misura', 'Idea'], ['Hi Argento Nero, I would like a custom jewel.', 'Type', 'Size', 'Idea'], ['Hallo Argento Nero, ich hätte gern ein individuelles Schmuckstück.', 'Art', 'Größe', 'Idee']);
   const lines = [L[0], `${L[1]}: ${sel('#cuType')}`];
   if ($('#cuSize').value.trim()) lines.push(`${L[2]}: ${$('#cuSize').value.trim()}`);
   if ($('#cuIdea').value.trim()) lines.push(`${L[3]}: ${$('#cuIdea').value.trim()}`);
@@ -481,7 +491,7 @@ function observe() {
 $$('.langsw button, .ft-lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('an-lang', lang); } catch (e) {} applyI18n(); }));
 on('#tabs', 'click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
 on('#chips', 'click', e => { const b = e.target.closest('button'); if (b) setFilter(null, b.dataset.t); });
-on('#cartBtn', 'click', () => alert(lang === 'it' ? 'Il carrello verrà collegato nella fase successiva.' : 'The cart will be connected in the next phase.'));
+on('#cartBtn', 'click', () => alert(pick(0, 'Il carrello verrà collegato nella fase successiva.', 'The cart will be connected in the next phase.', 'Der Warenkorb wird in der nächsten Phase angebunden.')));
 function closeMenu() { $('#mobileMenu').classList.remove('on'); $('#burger').classList.remove('on'); }
 on('#burger', 'click', () => { $('#mobileMenu').classList.toggle('on'); $('#burger').classList.toggle('on'); });
 $$('#mobileMenu a').forEach(a => a.addEventListener('click', closeMenu));
