@@ -1789,3 +1789,7 @@ body{overflow-x:clip!important}
 .sz-redo:hover{color:#0a0a0a}
 .sz-step.s1 .cal-bar{border-radius:50%;box-sizing:border-box;max-width:none;flex:none}
 .sz-step.s1 .cal-bar{background:transparent;border:2px solid #0a0a0a}
+/* caricamento: barra che da nera diventa bianca */
+.pl-content .pl-foot{justify-content:center;padding-bottom:6px}
+.pl-bar{display:block;width:min(70vw,420px);height:6px;border:1px solid rgba(233,230,228,.55);background:#000;overflow:hidden}
+.pl-barfill{display:block;height:100%;width:0;background:#fff}

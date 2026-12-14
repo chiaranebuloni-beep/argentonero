@@ -564,7 +564,7 @@ applyI18n(); observe(); fit();
 (function () {
   const pl = $('#preloader'), root = document.documentElement;
   if (!pl || root.classList.contains('no-pre')) return;
-  const fill = $('.pl-fill', pl), num = $('.pl-num', pl), thorn = $('.pl-thorn', pl);
+  const fill = $('.pl-fill', pl), num = { textContent: 0 }, barf = $('.pl-barfill', pl), thorn = $('.pl-thorn', pl);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MIN = still ? 300 : 2300, MAX = 5200, t0 = performance.now();
   const above = [...document.images].filter(i => i.loading !== 'lazy' && !pl.contains(i));
@@ -588,9 +588,9 @@ applyI18n(); observe(); fit();
     const p = Math.min(100, shown);
     if (fill) fill.style.clipPath = `inset(${(100 - p).toFixed(1)}% 0 0 0)`;
     thorn.style.setProperty('--p', (p / 100).toFixed(3));
-    num.textContent = Math.round(p);
+    if (barf) barf.style.width = p.toFixed(1) + '%';
     if ((real() >= 99.5 && el >= MIN && shown > 98) || el > MAX) {
-      if (fill) fill.style.clipPath = 'inset(0% 0 0 0)'; thorn.style.setProperty('--p', 1); num.textContent = 100;
+      if (fill) fill.style.clipPath = 'inset(0% 0 0 0)'; thorn.style.setProperty('--p', 1); if (barf) barf.style.width = '100%';
       setTimeout(close, 450); return;
     }
     requestAnimationFrame(frame);

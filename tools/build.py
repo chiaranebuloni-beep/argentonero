@@ -53,7 +53,7 @@ HEAD = '''<!doctype html>
   <div class="pl-content">
     <img class="pl-logo" src="assets/brand/logo.png" alt="">
     <div class="pl-foot">
-      <span class="pl-count"><b class="pl-num">0</b><i>%</i></span>
+      <span class="pl-bar"><i class="pl-barfill"></i></span>
     </div>
   </div>
 </div>
