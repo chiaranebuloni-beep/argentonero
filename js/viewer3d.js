@@ -56,14 +56,14 @@ export function mount(el, url) {
 }
 
 /* Anello fermo al centro che ruota su se stesso mentre si scorre la pagina. */
-export function mountScroll(el, url, getAngle) {
+export function mountScroll(el, url, getAngle, onReady) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.setClearColor(0x000000, 0);
   el.appendChild(renderer.domElement);
-  renderer.domElement.style.cssText = 'width:100%;height:100%;display:block';
+  renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
@@ -79,6 +79,7 @@ export function mountScroll(el, url, getAngle) {
     const r = Math.max(size.x, size.y, size.z);
     const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), dist = (r / 2) / Math.min(tv, tv * camera.aspect) * 1.3;
     camera.position.set(0, dist * 0.16, dist); camera.lookAt(0, 0, 0);
+    if (onReady) onReady();
   });
   let alive = true, raf = 0, shown = 0;
   const loop = () => { if (!alive) return; const t = getAngle(); shown += (t - shown) * 0.12; pivot.rotation.y = shown; renderer.render(scene, camera); raf = requestAnimationFrame(loop); };

@@ -179,7 +179,7 @@ DETAIL = '''<!-- DETTAGLIO: lo scorrimento zooma su parti dell'anello e fa uscir
       <h2 class="d-title" data-i18n="dt.t">Argento vero, fatto a mano</h2>
     </div>
     <div class="dtz-stage">
-      <div class="dtz-cam"><img class="dtz-img" src="assets/360/fede-pallinata/detail.webp" alt="Fede Piccola Pallinata in argento 925, vista di profilo" draggable="false"></div>
+      <div class="dtz-cam" id="dtzRing"><img class="dtz-img" src="assets/360/fede-pallinata/detail.webp" alt="Fede Piccola Pallinata in argento 925, vista di profilo" draggable="false"></div>
       <span class="dtz-c l" data-k="1" data-i18n="dz.1">Modellato in 3D, rifinito a mano</span>
       <span class="dtz-c r" data-k="2" data-i18n="dz.2">92,5% argento puro</span>
       <span class="dtz-c l" data-k="3" data-i18n="dz.3">Fondi ossidati, profondità</span>
@@ -201,12 +201,6 @@ BESTSELLER = '''<!-- BEST SELLER -->
   </div>
   <div class="car" id="carousel"></div>
   <div class="car-foot"><a class="viewall mono" href="catalogo.html" data-i18n="vf.bar">[Vedi tutto il catalogo]</a></div>
-</section>
-
-'''
-RING3D = '''<!-- ANELLO 3D CHE RUOTA -->
-<section class="ring3d" id="ring3d" aria-label="Fede piccola pallinata in 3D">
-  <div class="r3-stick"><div class="r3-stage" id="r3"></div></div>
 </section>
 
 '''
