@@ -1804,3 +1804,6 @@ body{overflow-x:clip!important}
 .pl-linefill{display:block;height:100%;width:100%;background:#e9e6e4;transform:scaleX(0);transform-origin:left}
 .pl-cnt{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:#8a8586}
 .pl-inner{position:relative;z-index:1}
+/* Best seller: nome e prezzo centrati sotto il pezzo */
+.cc .nm,.cc .pr{text-align:center}
+.cc .nm{margin-top:10px}
