@@ -678,24 +678,23 @@ applyI18n(); observe(); fit();
 })();
 
 
-/* anello 3D nella sezione 'Argento vero, fatto a mano': fermo, ruota su se stesso mentre scendi */
+/* anello 3D: fermo al centro, ruota su se stesso mentre scendi */
 (function () {
-  const sec = $('#dettaglio'), box = $('#dtzRing'); if (!sec || !box) return;
+  const sec = $('#ring3d'), box = $('#r3'); if (!sec || !box) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const angle = () => {
-    const r = sec.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-    return still ? 0.5 : p * Math.PI * 3;
+    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+    return still ? 0.5 : p * Math.PI * 3;          // un giro e mezzo da inizio a fine sezione
   };
-  let started = false;
+  let inst = null, loading = false;
   new IntersectionObserver(es => {
     es.forEach(async e => {
-      if (!e.isIntersecting || started) return;
-      started = true;
-      try {
-        const v = await import('./viewer3d.js');
-        v.mountScroll(box, 'assets/3d/pallinata.glb', angle, () => { const im = $('.dtz-img', box); if (im) im.style.visibility = 'hidden'; });
-      } catch (er) {}
+      if (e.isIntersecting && !inst && !loading) {
+        loading = true;
+        try { const v = await import('./viewer3d.js'); inst = v.mountScroll(box, 'assets/3d/pallinata.glb', angle); } catch (er) { sec.hidden = true; }
+        loading = false;
+      }
     });
-  }, { rootMargin: '500px 0px' }).observe(sec);
+  }, { rootMargin: '600px 0px' }).observe(sec);
 })();
