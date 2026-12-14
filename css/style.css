@@ -1769,3 +1769,12 @@ body{overflow-x:clip!important}
   .sz-split .sz-left .sz-row p span{display:block}
   .sz-split .sz-left .pdf-dl .btn{min-height:48px}
 }
+/* calibrazione: ben visibile finché non è fatta */
+.sz-cal.todo summary{color:#0a0a0a;font-weight:700}
+.sz-split .sz-cal.todo{background:#0a0a0a;color:#e9e6e4;padding:14px}
+.sz-split .sz-cal.todo summary,.sz-split .sz-cal.todo .sz-help{color:#e9e6e4}
+.sz-cal .cal-bar{max-width:none;overflow:visible}
+@media (max-width:600px){.sz-tool{overflow:visible}.sz-cal .cal-bar{max-width:100%}}
+.sz-split .sz-cal .cal-bar{border-color:#0a0a0a;background:rgba(10,10,10,.1)}
+.sz-split .sz-cal.todo .cal-bar{border-color:#e9e6e4;background:rgba(233,230,228,.18)}
+.sz-cal .cal-bar{border-radius:50%;margin:10px auto 14px;box-sizing:border-box;max-width:none}
