@@ -470,19 +470,9 @@ contatti = '''<section class="cs-hero cat-hero ct-hero">
       <b data-i18n="ct.wa.t">Scrivici su WhatsApp</b>
       <span class="ct-go">→</span>
     </a>
-    <a class="ct-cell" href="https://www.instagram.com/argentonero_/?hl=it" target="_blank" rel="noopener">
-      <span class="mono">[Instagram]</span>
-      <b data-i18n="ct.ig.t">Seguici su Instagram</b>
-      <span class="ct-go">→</span>
-    </a>
     <a class="ct-cell" href="mailto:ordini@argentonero.shop">
       <span class="mono">[Email]</span>
       <b>ordini@argentonero.shop</b>
-      <span class="ct-go">→</span>
-    </a>
-    <a class="ct-cell" href="https://www.facebook.com/people/Argento-Nero/100090586269687/" target="_blank" rel="noopener">
-      <span class="mono">[Facebook]</span>
-      <b data-i18n="ct.fb.t">Seguici su Facebook</b>
       <span class="ct-go">→</span>
     </a>
     <a class="ct-cell" href="su-misura.html">
@@ -499,7 +489,7 @@ contatti = '''<section class="cs-hero cat-hero ct-hero">
 </section>
 '''
 page('contatti.html', 'Contatti | Argento Nero',
-     'Contatta Argento Nero: WhatsApp, Instagram e sede a Monte San Savino (Arezzo). Scrivici per informazioni, misure e progetti su misura.', contatti)
+     'Contatta Argento Nero: WhatsApp, email e sede a Monte San Savino (Arezzo). Scrivici per informazioni, misure e progetti su misura.', contatti)
 
 # ---------- CHI SIAMO ----------
 ED1_CHI = ed1.replace('id="manifesto"', '')
