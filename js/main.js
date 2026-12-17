@@ -492,8 +492,9 @@ $$('.langsw button, .ft-lang button').forEach(b => b.addEventListener('click', (
 on('#tabs', 'click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
 on('#chips', 'click', e => { const b = e.target.closest('button'); if (b) setFilter(null, b.dataset.t); });
 on('#cartBtn', 'click', () => alert(pick(0, 'Il carrello verrà collegato nella fase successiva.', 'The cart will be connected in the next phase.', 'Der Warenkorb wird in der nächsten Phase angebunden.')));
-function closeMenu() { $('#mobileMenu').classList.remove('on'); $('#burger').classList.remove('on'); }
-on('#burger', 'click', () => { $('#mobileMenu').classList.toggle('on'); $('#burger').classList.toggle('on'); });
+function closeMenu() { $('#mobileMenu').classList.remove('on'); $('#burger').classList.remove('on'); document.documentElement.classList.remove('menu-open'); }
+on('#burger', 'click', () => { const o = $('#mobileMenu').classList.toggle('on'); $('#burger').classList.toggle('on', o); document.documentElement.classList.toggle('menu-open', o); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 $$('#mobileMenu a').forEach(a => a.addEventListener('click', closeMenu));
 on('#dia', 'input', sizeUpdate);
 

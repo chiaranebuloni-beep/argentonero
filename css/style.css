@@ -1926,3 +1926,14 @@ html.pop-on,html.pop-on body{overflow:hidden}
   .mat h3{margin:0 0 8px;text-align:left}
   .mat p{text-align:left;max-width:none}
 }
+
+/* Menu hamburger su telefono: tutte le voci visibili, riga con freccia, voci di servizio più piccole */
+html.menu-open,html.menu-open body{overflow:hidden}
+.mobile-menu{justify-content:flex-start!important;gap:0!important;padding:18px 20px 28px!important;overflow-y:auto;font-size:34px!important;line-height:1.1;transform:translateY(-8px);transition:opacity .3s,transform .3s!important}
+.mobile-menu.on{transform:none}
+.mobile-menu a{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.mobile-menu a::after{content:"→";font-family:'Space Mono',monospace;font-size:16px;color:var(--mute)}
+.mobile-menu a:nth-child(n+7){font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:15px 0;color:var(--mute)}
+.mobile-menu a:nth-child(n+7)::after{font-size:13px}
+.mobile-menu a:active{color:var(--ink);background:rgba(233,230,228,.06)}
+@media (min-width:761px){.mobile-menu{display:none}}
