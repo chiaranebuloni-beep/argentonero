@@ -1913,3 +1913,16 @@ html.pop-on,html.pop-on body{overflow:hidden}
   .chips::-webkit-scrollbar{display:none}
   .tabs button,.chips button{padding:6px 10px;font-size:10.5px;letter-spacing:.05em;white-space:nowrap;flex:0 0 auto}
 }
+
+/* Chi siamo su telefono: meno vuoto tra "Dal disegno al dito" e "Materiali" */
+@media (max-width:760px){
+  .process.proc-list{padding-bottom:36px}
+  .process.proc-list + .materials{padding-top:40px}
+}
+
+/* Materiali su telefono: le cifre grandi non ci sono più, titolo e testo partono da sinistra */
+@media (max-width:1000px){
+  .mat{display:block;text-align:left}
+  .mat h3{margin:0 0 8px;text-align:left}
+  .mat p{text-align:left;max-width:none}
+}
