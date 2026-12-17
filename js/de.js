@@ -2,6 +2,8 @@
 window.DE = {
 t: {
  "nav.rings": "[Ringe]",
+ "nav.bracelets": "[Armbänder]",
+ "nav.all": "[Ganzer Katalog]",
  "nav.bands": "[Eheringe]",
  "nav.necklaces": "[Ketten]",
  "nav.custom": "[Maßanfertigung]",

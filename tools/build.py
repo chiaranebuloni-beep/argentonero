@@ -80,7 +80,15 @@ HEAD = '''<!doctype html>
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="catalogo.html" data-i18n="nav.catalog">[Catalogo]</a>
+  <div class="mm-group" id="mmCat">
+    <button type="button" class="mm-toggle" aria-expanded="false" aria-controls="mmSub"><span data-i18n="nav.catalog">[Catalogo]</span><i aria-hidden="true"></i></button>
+    <div class="mm-sub" id="mmSub">
+      <a href="catalogo.html" data-i18n="nav.all">[Tutto il catalogo]</a>
+      <a href="catalogo.html?cat=anelli" data-i18n="nav.rings">[Anelli]</a>
+      <a href="catalogo.html?cat=collane" data-i18n="nav.necklaces">[Collane]</a>
+      <a href="catalogo.html?cat=bracciali" data-i18n="nav.bracelets">[Bracciali]</a>
+    </div>
+  </div>
   <a href="chi-siamo.html" data-i18n="nav.about">[Chi siamo]</a>
   <a href="su-misura.html" data-i18n="nav.custom">[Su misura]</a>
   <a href="taglie.html" data-i18n="nav.sizes">[Taglie]</a>

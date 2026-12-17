@@ -1937,3 +1937,14 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .mobile-menu a:nth-child(n+4)::after{font-size:13px}
 .mobile-menu a:active{color:var(--ink);background:rgba(233,230,228,.06)}
 @media (min-width:761px){.mobile-menu{display:none}}
+
+/* Menu mobile: Catalogo si apre e mostra Anelli, Collane, Bracciali */
+.mm-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;background:none}
+.mm-toggle i{position:relative;width:14px;height:14px;flex:0 0 auto}
+.mm-toggle i::before,.mm-toggle i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--mute);transition:transform .25s}
+.mm-toggle i::after{transform:rotate(90deg)}
+.mm-group.open .mm-toggle i::after{transform:rotate(0)}
+.mm-sub{display:block;max-height:0;overflow:hidden;transition:max-height .3s ease}
+.mm-group.open .mm-sub{max-height:260px}
+.mobile-menu .mm-sub a{font-family:'Space Mono',monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);padding:13px 0 13px 18px;border-bottom:1px solid var(--line)}
+.mobile-menu .mm-sub a:nth-child(n+1)::after{font-size:14px}

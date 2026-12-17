@@ -55,7 +55,7 @@ const PRODUCTS = [
 
 const T = {
   it:{
-    'nav.rings':'[Anelli]','nav.bands':'[Fedi]','nav.necklaces':'[Collane]','nav.custom':'[Su misura]','nav.sizes':'[Taglie]','nav.video':'[Video]','nav.cart':'Carrello',
+    'nav.rings':'[Anelli]','nav.bracelets':'[Bracciali]','nav.all':'[Tutto il catalogo]','nav.bands':'[Fedi]','nav.necklaces':'[Collane]','nav.custom':'[Su misura]','nav.sizes':'[Taglie]','nav.video':'[Video]','nav.cart':'Carrello',
     'hero.tag':'[Argento 925 · Fatto a mano in Italia]',
     'hero.sub':'Anelli, fedi e collane in argento 925. Forgiati a mano in Italia, con pietre naturali e finitura anticata. Gotico, rock, mai banale.',
     'hero.cta1':'Scopri la collezione','hero.cta2':'Crea il tuo pezzo',
@@ -136,7 +136,7 @@ const T = {
     ]
   },
   en:{
-    'nav.rings':'[Rings]','nav.bands':'[Bands]','nav.necklaces':'[Necklaces]','nav.custom':'[Custom]','nav.sizes':'[Sizes]','nav.video':'[Video]','nav.cart':'Cart',
+    'nav.rings':'[Rings]','nav.bracelets':'[Bracelets]','nav.all':'[Whole catalogue]','nav.bands':'[Bands]','nav.necklaces':'[Necklaces]','nav.custom':'[Custom]','nav.sizes':'[Sizes]','nav.video':'[Video]','nav.cart':'Cart',
     'hero.tag':'[925 Silver · Handmade in Italy]',
     'hero.sub':'Rings, bands and necklaces in 925 silver. Modelled in 3D and finished by hand in Italy, with natural stones and an antique finish. Gothic, rock, never ordinary.',
     'hero.cta1':'Explore the collection','hero.cta2':'Create your piece',
@@ -495,6 +495,7 @@ on('#cartBtn', 'click', () => alert(pick(0, 'Il carrello verrà collegato nella 
 function closeMenu() { $('#mobileMenu').classList.remove('on'); $('#burger').classList.remove('on'); document.documentElement.classList.remove('menu-open'); }
 on('#burger', 'click', () => { const o = $('#mobileMenu').classList.toggle('on'); $('#burger').classList.toggle('on', o); document.documentElement.classList.toggle('menu-open', o); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+on('.mm-toggle', 'click', e => { const g = $('#mmCat'); const o = g.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); });
 $$('#mobileMenu a').forEach(a => a.addEventListener('click', closeMenu));
 on('#dia', 'input', sizeUpdate);
 
