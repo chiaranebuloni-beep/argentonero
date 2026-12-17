@@ -43,6 +43,7 @@ t: {
  "c.tag2": "Maßanfertigung",
  "hero.scroll": "Scrollen ↓",
  "ph.t": "In 3D entworfen, von Hand veredelt: <br>für alle, die auffallen.",
+ "c.sub": "Ein einzigartiges Schmuckstück, gemeinsam mit dir entworfen und von Hand in Italien gefertigt.",
  "c.title": "Dein Schmuckstück,<br>von Grund auf entworfen.",
  "c.text": "Du hast eine Idee, ein Symbol, eine Skizze? Wir machen daraus ein einzigartiges Schmuckstück aus 925er Silber, mit Steinen und Gravur nach deiner Wahl. Schreib uns auf WhatsApp: Wir antworten mit einem Vorschlag und einem Angebot.",
  "cup.cta": "Gestalte dein Schmuckstück",

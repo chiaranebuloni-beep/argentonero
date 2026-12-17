@@ -81,9 +81,6 @@ HEAD = '''<!doctype html>
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="catalogo.html" data-i18n="nav.catalog">[Catalogo]</a>
-  <a href="catalogo.html?cat=anelli" data-i18n="nav.rings">[Anelli]</a>
-  <a href="catalogo.html?t=fedi" data-i18n="nav.bands">[Fedi]</a>
-  <a href="catalogo.html?cat=collane" data-i18n="nav.necklaces">[Collane]</a>
   <a href="chi-siamo.html" data-i18n="nav.about">[Chi siamo]</a>
   <a href="su-misura.html" data-i18n="nav.custom">[Su misura]</a>
   <a href="taglie.html" data-i18n="nav.sizes">[Taglie]</a>
@@ -407,6 +404,7 @@ su_hero = '''<section class="cs-hero cu-hero">
   <div class="cs-txt">
     <p class="mono crumb"><span data-i18n="c.tag2">Progetti personalizzati</span></p>
     <h1 class="d-title huge" data-i18n-html="c.title">Il tuo pezzo,<br>disegnato da zero.</h1>
+    <p class="cs-sub" data-i18n="c.sub">Un gioiello unico, disegnato con te e fatto a mano in Italia.</p>
   </div>
 </section>
 <div class="ticker mono" aria-hidden="true"><div class="tk-track" data-i18n-html="tk.t"></div></div>

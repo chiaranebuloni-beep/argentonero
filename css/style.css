@@ -1933,7 +1933,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .mobile-menu.on{transform:none}
 .mobile-menu a{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
 .mobile-menu a::after{content:"→";font-family:'Space Mono',monospace;font-size:16px;color:var(--mute)}
-.mobile-menu a:nth-child(n+7){font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:15px 0;color:var(--mute)}
-.mobile-menu a:nth-child(n+7)::after{font-size:13px}
+.mobile-menu a:nth-child(n+4){font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:15px 0;color:var(--mute)}
+.mobile-menu a:nth-child(n+4)::after{font-size:13px}
 .mobile-menu a:active{color:var(--ink);background:rgba(233,230,228,.06)}
 @media (min-width:761px){.mobile-menu{display:none}}
