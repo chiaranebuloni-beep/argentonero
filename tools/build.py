@@ -192,7 +192,7 @@ DETAIL = '''<!-- DETTAGLIO: lo scorrimento zooma su parti dell'anello e fa uscir
 
 '''
 PHRASE = '''<!-- FRASE -->
-<section class="phrase"><p class="d-title" data-i18n-html="ph.t">Disegnato in 3D, rifinito a mano:<br>per chi non passa inosservato.</p><p class="phrase-sig">Argento Nero</p></section>
+<section class="phrase"><p class="d-title" data-i18n-html="ph.t">Disegnato in 3D, rifinito a mano: <br>per chi non passa inosservato.</p><p class="phrase-sig">Argento Nero</p></section>
 
 '''
 BESTSELLER = '''<!-- BEST SELLER -->

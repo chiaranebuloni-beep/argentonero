@@ -42,7 +42,7 @@ t: {
  "tk.t": "<span>Eigenes Design</span><i>✦</i><span>925er Silber</span><i>✦</i><span>Handgefertigt in Italien</span><i>✦</i><span>Steine und Gravur nach Wahl</span><i>✦</i><span>In deiner Größe</span><i>✦</i><span>Nur ein Stück: deins</span><i>✦</i><span>Antwort mit Vorschlag und Angebot</span><i>✦</i><span>Eigenes Design</span><i>✦</i><span>925er Silber</span><i>✦</i><span>Handgefertigt in Italien</span><i>✦</i><span>Steine und Gravur nach Wahl</span><i>✦</i><span>In deiner Größe</span><i>✦</i><span>Nur ein Stück: deins</span><i>✦</i><span>Antwort mit Vorschlag und Angebot</span><i>✦</i>",
  "c.tag2": "Maßanfertigung",
  "hero.scroll": "Scrollen ↓",
- "ph.t": "In 3D entworfen, von Hand veredelt:<br>für alle, die auffallen.",
+ "ph.t": "In 3D entworfen, von Hand veredelt: <br>für alle, die auffallen.",
  "c.title": "Dein Schmuckstück,<br>von Grund auf entworfen.",
  "c.text": "Du hast eine Idee, ein Symbol, eine Skizze? Wir machen daraus ein einzigartiges Schmuckstück aus 925er Silber, mit Steinen und Gravur nach deiner Wahl. Schreib uns auf WhatsApp: Wir antworten mit einem Vorschlag und einem Angebot.",
  "cup.cta": "Gestalte dein Schmuckstück",
