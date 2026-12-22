@@ -331,11 +331,11 @@
     const cs = await api('codes');
     const KIND = {percent: 'Sconto %', fixed: 'Sconto in €', gift: 'Buono regalo'};
     const val = c => c.kind === 'percent' ? c.value + '%' : eur(c.value);
-    main.innerHTML = `<h1>Codici sconto</h1>
+    main.innerHTML = `<div class="ad-bar" style="justify-content:space-between"><h1 style="margin:0">Codici sconto</h1><button class="btn" id="cnew" type="button">+ Nuovo codice</button></div>
       <div class="ov-card tbl-card pt"><table class="ov-tbl big pt-t"><thead><tr><th>Codice</th><th>Tipo</th><th>Valore</th><th>Usi</th><th>Residuo</th><th>Scade</th><th></th></tr></thead><tbody>
       ${cs.map(c => `<tr><td><b>${esc(c.code)}</b>${c.note ? '<br><span class="m">' + esc(c.note) + '</span>' : ''}</td><td>${KIND[c.kind]}</td><td>${val(c)}</td><td>${c.uses}${c.max_uses ? ' / ' + c.max_uses : ''}</td><td>${c.kind === 'gift' ? eur(c.balance) : '—'}</td><td>${c.expires ? new Date(c.expires * 1000).toLocaleDateString('it-IT') : '—'}</td><td><button class="btn ghost" data-delc="${esc(c.code)}" type="button">Elimina</button></td></tr>`).join('') || '<tr><td colspan="7" class="help" style="padding:24px">Nessun codice.</td></tr>'}
       </tbody></table></div>
-      <div class="ad-card" style="margin-top:18px;max-width:760px"><h2>Nuovo codice</h2>
+      <div class="ad-card" id="cform" style="margin-top:18px;max-width:760px" hidden><h2>Nuovo codice</h2>
         <div class="two"><label class="f"><span>Codice (lettere e numeri)</span><input type="text" id="cc" placeholder="es. NATALE10"></label>
         <label class="f"><span>Tipo</span><select id="ck"><option value="percent">Sconto in percentuale</option><option value="fixed">Sconto in euro</option><option value="gift">Buono regalo (credito)</option></select></label></div>
         <div class="two"><label class="f"><span>Valore (% oppure €)</span><input type="number" id="cv" min="1" step="1"></label>
@@ -343,9 +343,11 @@
         <div class="two"><label class="f"><span>Usi massimi (vuoto = illimitati)</span><input type="number" id="cu" min="1" step="1"></label>
         <label class="f"><span>Scade il (facoltativo)</span><input type="date" id="ce"></label></div>
         <label class="f"><span>Nota per te</span><input type="text" id="cn" placeholder="es. regalo a Maria"></label>
-        <button class="btn" id="cadd" type="button" style="width:max-content">Crea codice</button>
+        <div class="ad-actions"><button class="btn" id="cadd" type="button">Crea codice</button><button class="btn ghost" id="ccancel" type="button">Annulla</button></div>
         <p class="help">Il buono regalo si consuma da solo: se vale 50 € e il cliente spende 30 €, restano 20 €.</p></div>`;
     main.querySelectorAll('[data-delc]').forEach(b => b.onclick = async () => { if (!confirm('Eliminare il codice ' + b.dataset.delc + '?')) return; try { await api('codes/' + encodeURIComponent(b.dataset.delc), 'DELETE'); codesView(); } catch (er) { toast(er.message, true); } });
+    $('#cnew').onclick = () => { $('#cform').hidden = false; $('#cc').focus(); $('#cform').scrollIntoView({behavior: 'smooth'}); };
+    $('#ccancel').onclick = () => { $('#cform').hidden = true; };
     $('#cadd').onclick = async () => { try { await api('codes', 'POST', {code: $('#cc').value, kind: $('#ck').value, value: $('#cv').value, min_order: $('#cm').value, max_uses: $('#cu').value, expires: $('#ce').value, note: $('#cn').value}); toast('Codice creato'); codesView(); } catch (er) { toast(er.message, true); } };
   }
   async function linksView() {

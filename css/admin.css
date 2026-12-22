@@ -267,4 +267,5 @@ h1{font-size:34px;font-weight:600;letter-spacing:-.01em}
 .pt-foot{padding:14px 20px;border-top:1px solid var(--line);font-size:16px;font-weight:500}
 
 /* scala desktop più compatta (come Mèmo) */
-@media (min-width:861px){body{zoom:.8}}
+@media (min-width:861px){body{zoom:.9}}
+.pt-t td{padding:11px 12px;font-size:15px}.pt-t td b,.pt-t td .nm{font-weight:500}.pt-t th{font-weight:600;font-size:14px;color:#111}.pt-t .m{font-size:13px}.pt-t .pill{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:3px 9px}
