@@ -50,12 +50,26 @@ const PRODUCTS = [
   {id:'ancora-rondini', cat:'collane', theme:[], price:107, folder:'collana-con-pendente-ancora-e-rondini', ext:['png','png'], badge:'',
    name:{it:'Collana Ancora e Rondini',en:'Anchor and Swallows Necklace'}, stone:{it:'Nessuna pietra',en:'No stone'}, size:'20 mm',
    desc:{it:'Collana in argento 925 con pendente ancora e rondini, simbolo tattoo old school di viaggio e ritorno a casa. Finitura anticata o lucida.',
-         en:'925 silver necklace with an anchor and swallows pendant, the old-school tattoo symbol of travel and coming home. Antique or polished finish.'}}
+         en:'925 silver necklace with an anchor and swallows pendant, the old-school tattoo symbol of travel and coming home. Antique or polished finish.'}},
+  {id:'copritappo', cat:'oggetti', theme:[], price:0, custom:true, folder:'copritappo', ext:['png','jpg','jpg','jpg'], badge:'',
+   name:{it:'Copri tappo per serbatoio',en:'Custom fuel cap cover',de:'Individuelle Tankdeckel-Abdeckung'}, stone:{it:'—',en:'—'}, size:'—',
+   desc:{it:'Il copri tappo gioiello per il serbatoio della tua Harley Davidson, creato su misura. Ci mostri o ci descrivi la tua idea e valutiamo insieme le opzioni fattibili. Elaboriamo il progetto e te lo mostriamo direttamente in 3D, poi discutiamo gli aggiustamenti finché il risultato non è perfetto. Dopo l\'approvazione definitiva lo realizziamo con metodi artigianali.',
+         en:'A jewel-grade cap cover for your Harley Davidson fuel tank, made to your design. Show us or describe your idea and we will look at the feasible options together. We develop the project and show it to you directly in 3D, then adjust it until the result is perfect. After your final approval we make it with craft methods.'}},
+  {id:'profumo', cat:'oggetti', theme:[], price:48, folder:'profumo', ext:['jpg','jpg','jpg'], badge:'',
+   name:{it:'Profumo Oniricum Recuper',en:'Oniricum Recuper Perfume',de:'Parfüm Oniricum Recuper'}, stone:{it:'—',en:'—'}, size:'2 ml',
+   desc:{it:'Oniricum Recuper in formato spray da 2 ml, con il suo porta profumo in bronzo rodiato: un portachiavi con teschietto in argento 925, da portare sempre con te. Quando il profumo è finito, il flacone si sostituisce e il porta profumo si riutilizza. Note di testa: geranio e cipresso. Note di cuore: benzoino, betulla e incenso. Note di fondo: cuoio, oud e ambra.',
+         en:'Oniricum Recuper in a 2 ml spray, with its rhodium-plated bronze perfume holder: a keyring with a small 925 silver skull, made to be carried everywhere. When the perfume runs out, the vial is easily replaced and the holder reused. Top notes: geranium and cypress. Heart notes: benzoin, birch and incense. Base notes: leather, oud and amber.'}},
 ];
+/* catalogo gestito dal pannello (js/catalog-data.js): se c'è, sostituisce l'elenco qui sopra */
+if (window.CATALOG && Array.isArray(window.CATALOG.products) && window.CATALOG.products.length) {
+  PRODUCTS.splice(0, PRODUCTS.length, ...window.CATALOG.products);
+  PRODUCTS.forEach(p => { if (p.photos) p.ext = p.photos.map(u => u.split('?')[0].split('.').pop()); });
+}
+
 
 const T = {
   it:{
-    'nav.rings':'[Anelli]','nav.bracelets':'[Bracciali]','nav.all':'[Tutto il catalogo]','nav.bands':'[Fedi]','nav.necklaces':'[Collane]','nav.custom':'[Su misura]','nav.sizes':'[Taglie]','nav.video':'[Video]','nav.cart':'Carrello',
+    'nav.moto':'[Moto]','nav.account':'[Account]','ft.ship':'Spedizioni','ft.ck':'Gestisci cookie','pg.tag':'[Profumo]','pg.lead':'Il profumo che ti segue sempre.','pg.p1':'Oniricum Recuper viene venduto insieme al suo porta profumo in bronzo rodiato, che è anche un portachiavi con un piccolo teschio in argento 925.','pg.p2':'Il formato da 2 ml è perfetto da portare sempre con te. Quando il profumo è finito, il flacone si sostituisce e il porta profumo si riutilizza.','pg.f1t':'Profumo 2 ml','pg.f1p':'Formato spray, perfetto da portare sempre con te.','pg.f2t':'Porta profumo e portachiavi','pg.f2p':'Bronzo rodiato, con ciondolo in argento 925.','pg.f3t':'Riutilizzabile e sostituibile','pg.f3p':'Cambi solo il flacone: il porta profumo resta tuo.','pg.nt':'Le note','pg.n1':'Note di testa','pg.n2':'Note di cuore','pg.n3':'Note di fondo','pg.geranio':'Geranio','pg.cipresso':'Cipresso','pg.benzoino':'Benzoino','pg.betulla':'Betulla','pg.incenso':'Incenso','pg.cuoio':'Cuoio','pg.oud':'Oud','pg.ambra':'Ambra','wa.pf':'Ciao, vorrei info sul profumo Oniricum Recuper.','ct2.gm':'Realizzato anche per Gas Monkey Garage · DMAX','mv.h2':'Copri tappo<br>su misura','pf.tag':'[Profumo]','pf.h':'Oniricum<br>Recuper','pf.p':'Geranio, benzoino, cuoio, oud e ambra.','pf.cta':'Scopri il profumo','mv.tag':'[Su misura · Moto]','mv.h':'Copri tappo su misura<br>per la tua Harley','mv.p':'Disegnati con te, in 3D, fatti a mano.','mv.cta':'Scopri i lavori','ct2.bp2':'Realizziamo anche fibbie per cinture su disegno.','ct2.wk':'I nostri lavori','ct2.wkp':'Ogni copri tappo è un pezzo unico, disegnato sull\'idea di chi lo monta.','ct2.gt':'Collaborazioni','ct2.gh':'Gas Monkey Garage','ct2.gp':'Abbiamo collaborato con Gas Monkey Garage, il customizzatore americano protagonista su DMAX. Il progetto è nato da noi: interamente italiano, disegnato in 3D, fatto a mano e protetto da copyright. È lo stesso lavoro che facciamo per te: un pezzo unico per la tua moto, che nessun altro ha.','ct2.bt':'Non solo copri tappo','ct2.bh':'Fibbie su disegno','ct2.bp':'Lo stesso metodo vale per le fibbie delle cinture e per altri accessori per la moto: scrivici cosa vuoi creare.','ct2.tag':'[Su misura · Moto]','ct2.title':'Il tuo copri tappo,<br>disegnato da zero.','ct2.sub':'Una customizzazione davvero unica per la tua Harley Davidson.','ct2.cta':'Scrivici su WhatsApp','ct2.see':'Come funziona ↓','ct2.how':'Come funziona','ct2.s1t':'Ci racconti l\'idea','ct2.s1p':'Mostraci o descrivici la tua idea.','ct2.s2t':'Valutiamo le opzioni','ct2.s2p':'Guardiamo insieme cosa è fattibile per ottenere quello che desideri.','ct2.s3t':'Progetto in 3D','ct2.s3p':'Elaboriamo il progetto e ti mostriamo direttamente in 3D la tua creazione.','ct2.s4t':'Aggiustamenti','ct2.s4p':'Discutiamo modifiche e dettagli finché il risultato non è perfetto per te.','ct2.s5t':'Realizzazione a mano','ct2.s5p':'Dopo l\'approvazione definitiva realizziamo il copri tappo con metodi artigianali.','ct2.gal':'Dal disegno al pezzo','ct2.g1':'[Il disegno]','ct2.g2':'[Il modello 3D]','ct2.g3':'[Il pezzo realizzato]','ct2.g4':'[Due finiture a confronto]','ct2.i1t':'Per chi','ct2.i1p':'Per il serbatoio della tua Harley Davidson.','ct2.i2t':'Prezzo e tempi','ct2.i2p':'Dipendono dal progetto: te li indichiamo con il preventivo, prima di iniziare.','ct2.i3t':'Come ordinare','ct2.i3p':'Scrivici su WhatsApp: rispondiamo entro 48 ore.','ct2.end':'Hai un\'idea<br>per il tuo serbatoio?','wa.ct2':'Ciao Argento Nero, vorrei un copri tappo personalizzato per la mia Harley Davidson.','tk7.t':'<span>Copri tappo su misura</span><i>✦</i><span>Progetto in 3D</span><i>✦</i><span>Fatto a mano in Italia</span><i>✦</i><span>Harley Davidson</span><i>✦</i><span>Copri tappo su misura</span><i>✦</i><span>Progetto in 3D</span><i>✦</i><span>Fatto a mano in Italia</span><i>✦</i><span>Harley Davidson</span><i>✦</i>','nav.rings':'[Anelli]','nav.objects':'[Oggetti]','f.objects':'Oggetti','cat.obj':'Oggetto','price.tbd':'In arrivo','price.quote':'Su preventivo','ob.tag':'[Non solo gioielli]','ob.all':'[Vedi gli oggetti]','ob.h':'Per la casa e per te','ob.p':'Il profumo Oniricum Recuper e gli altri oggetti Argento Nero: per portare lo stesso segno nella vita di tutti i giorni.','nav.bracelets':'[Bracciali]','nav.all':'[Tutto il catalogo]','nav.bands':'[Fedi]','nav.necklaces':'[Collane]','nav.custom':'[Su misura]','nav.sizes':'[Taglie]','nav.video':'[Video]','nav.cart':'Carrello',
     'hero.tag':'[Argento 925 · Fatto a mano in Italia]',
     'hero.sub':'Anelli, fedi e collane in argento 925. Forgiati a mano in Italia, con pietre naturali e finitura anticata. Gotico, rock, mai banale.',
     'hero.cta1':'Scopri la collezione','hero.cta2':'Crea il tuo pezzo',
@@ -136,7 +150,7 @@ const T = {
     ]
   },
   en:{
-    'nav.rings':'[Rings]','nav.bracelets':'[Bracelets]','nav.all':'[Whole catalogue]','nav.bands':'[Bands]','nav.necklaces':'[Necklaces]','nav.custom':'[Custom]','nav.sizes':'[Sizes]','nav.video':'[Video]','nav.cart':'Cart',
+    'nav.moto':'[Moto]','nav.account':'[Account]','ft.ship':'Shipping','ft.ck':'Manage cookies','pg.tag':'[Perfume]','pg.lead':'The perfume that always follows you.','pg.p1':'Oniricum Recuper is sold with its rhodium-plated bronze perfume holder, which is also a keyring with a small 925 silver skull.','pg.p2':'The 2 ml size is perfect to carry everywhere. When the perfume runs out, the vial is replaced and the holder is reused.','pg.f1t':'2 ml perfume','pg.f1p':'Spray format, perfect to carry everywhere.','pg.f2t':'Perfume holder and keyring','pg.f2p':'Rhodium-plated bronze, with a 925 silver charm.','pg.f3t':'Reusable and refillable','pg.f3p':'You only replace the vial: the holder stays yours.','pg.nt':'The notes','pg.n1':'Top notes','pg.n2':'Heart notes','pg.n3':'Base notes','pg.geranio':'Geranium','pg.cipresso':'Cypress','pg.benzoino':'Benzoin','pg.betulla':'Birch','pg.incenso':'Incense','pg.cuoio':'Leather','pg.oud':'Oud','pg.ambra':'Amber','wa.pf':'Hi, I would like info about the Oniricum Recuper perfume.','ct2.gm':'Also made for Gas Monkey Garage · DMAX','mv.h2':'Custom fuel<br>cap covers','pf.tag':'[Perfume]','pf.h':'Oniricum<br>Recuper','pf.p':'Geranium, benzoin, leather, oud and amber.','pf.cta':'Discover the perfume','mv.tag':'[Custom · Motorcycles]','mv.h':'Custom fuel cap covers<br>for your Harley','mv.p':'Designed with you, in 3D, made by hand.','mv.cta':'See the work','ct2.bp2':'We also make belt buckles to your design.','ct2.wk':'Our work','ct2.wkp':'Every fuel cap cover is a one-off, designed around the idea of whoever fits it.','ct2.gt':'Collaborations','ct2.gh':'Gas Monkey Garage','ct2.gp':'We have worked with Gas Monkey Garage, the American customizer featured on DMAX. The project started with us: entirely Italian, designed in 3D, handmade and protected by copyright. It is the same work we do for you: a one-off piece for your bike that nobody else has.','ct2.bt':'Not only fuel cap covers','ct2.bh':'Belt buckles, your design','ct2.bp':'The same method applies to belt buckles and other motorcycle accessories: tell us what you want to create.','ct2.tag':'[Custom · Motorcycles]','ct2.title':'Your fuel cap cover,<br>designed from scratch.','ct2.sub':'A truly unique customization for your Harley Davidson.','ct2.cta':'Write to us on WhatsApp','ct2.see':'How it works ↓','ct2.how':'How it works','ct2.s1t':'You tell us the idea','ct2.s1p':'Show us or describe your idea.','ct2.s2t':'We look at the options','ct2.s2p':'We work out together what is feasible to get what you want.','ct2.s3t':'3D project','ct2.s3p':'We develop the project and show you your creation directly in 3D.','ct2.s4t':'Adjustments','ct2.s4p':'We discuss changes and details until the result is perfect for you.','ct2.s5t':'Made by hand','ct2.s5p':'After your final approval we make the cap cover with craft methods.','ct2.gal':'From drawing to piece','ct2.g1':'[The drawing]','ct2.g2':'[The 3D model]','ct2.g3':'[The finished piece]','ct2.g4':'[Two finishes compared]','ct2.i1t':'For whom','ct2.i1p':'For the fuel tank of your Harley Davidson.','ct2.i2t':'Price and timing','ct2.i2p':'They depend on the project: we give them to you with the quote, before starting.','ct2.i3t':'How to order','ct2.i3p':'Write to us on WhatsApp: we reply within 48 hours.','ct2.end':'Got an idea<br>for your tank?','wa.ct2':'Hi Argento Nero, I would like a custom fuel cap cover for my Harley Davidson.','tk7.t':'<span>Custom fuel cap cover</span><i>✦</i><span>3D project</span><i>✦</i><span>Handmade in Italy</span><i>✦</i><span>Harley Davidson</span><i>✦</i><span>Custom fuel cap cover</span><i>✦</i><span>3D project</span><i>✦</i><span>Handmade in Italy</span><i>✦</i><span>Harley Davidson</span><i>✦</i>','nav.rings':'[Rings]','nav.objects':'[Objects]','f.objects':'Objects','cat.obj':'Object','price.tbd':'Coming soon','price.quote':'On request','ob.tag':'[Not only jewelry]','ob.all':'[See the objects]','ob.h':'For home and for you','ob.p':'The Oniricum Recuper perfume and other Argento Nero objects: to bring the same mark into everyday life.','nav.bracelets':'[Bracelets]','nav.all':'[Whole catalogue]','nav.bands':'[Bands]','nav.necklaces':'[Necklaces]','nav.custom':'[Custom]','nav.sizes':'[Sizes]','nav.video':'[Video]','nav.cart':'Cart',
     'hero.tag':'[925 Silver · Handmade in Italy]',
     'hero.sub':'Rings, bands and necklaces in 925 silver. Modelled in 3D and finished by hand in Italy, with natural stones and an antique finish. Gothic, rock, never ordinary.',
     'hero.cta1':'Explore the collection','hero.cta2':'Create your piece',
@@ -221,14 +235,14 @@ const T = {
 /* tedesco: dizionario e testi dei prodotti da js/de.js */
 if (window.DE) {
   T.de = window.DE.t;
-  PRODUCTS.forEach(p => { const d = window.DE.p[p.id]; if (!d) return;
+  PRODUCTS.forEach(p => { const d = window.DE.p[p.id]; if (!d || p.name.de) return;
     p.name.de = d.name; p.stone.de = d.stone; p.desc.de = d.desc;
     if (d.size) { if (typeof p.size === 'object') p.size.de = d.size; } });
 } else { T.de = T.en; }
 
 const page = document.body.dataset.page;
 let lang = 'it', fCat = 'tutti', fTheme = 'tutti', cart = 0;
-try { lang = localStorage.getItem('an-lang') || 'it'; if (!['it', 'en', 'de'].includes(lang)) lang = 'it'; cart = +sessionStorage.getItem('an-cart') || 0; } catch (e) {}
+try { lang = localStorage.getItem('an-lang') || 'it'; if (!['it', 'en', 'de'].includes(lang)) lang = 'it'; cart = window.ANCart ? window.ANCart.count() : 0; } catch (e) {}
 const qs = new URLSearchParams(location.search);
 fCat = qs.get('cat') || 'tutti'; fTheme = qs.get('t') || 'tutti';
 if (fCat === 'fedi') { fCat = 'anelli'; fTheme = 'fedi'; }
@@ -240,20 +254,22 @@ const on = (s, ev, fn) => { const el = $(s); if (el) el.addEventListener(ev, fn)
 const LOC = {it:'it-IT', en:'en-US', de:'de-DE'}, DEC = lang => lang === 'en' ? '.' : ',';
 const pick = (o, it, en, de) => ({it, en, de})[lang];
 const tr = k => { const v = T[lang][k]; return v != null ? v : T.en[k]; };
-const catLabel = c => ({anelli:'cat.ring', fedi:'cat.band', collane:'cat.neck'}[c]);
+const catLabel = c => ({anelli:'cat.ring', fedi:'cat.band', collane:'cat.neck', oggetti:'cat.obj'}[c]);
 const label = p => p.theme.includes('fedi') ? 'cat.band' : catLabel(p.cat);
-const eur = n => '€ ' + n.toLocaleString(LOC[lang]);
+const eur = (n, p) => n ? '€ ' + n.toLocaleString(LOC[lang]) : tr(p && p.custom ? 'price.quote' : 'price.tbd');
 const txt = v => typeof v === 'string' ? v : (v[lang] != null ? v[lang] : v.en);
-const img = (p, i) => `assets/products-cut/${p.folder}/${i + 1}.png?v=2`;
+const img = (p, i) => (p.photos && p.photos[i]) ? p.photos[i] + '?v=' + ((window.CATALOG && window.CATALOG.updated) || 4) : p.cat === 'oggetti' ? (p.soon ? 'assets/products-cut/oggetti/placeholder.svg' : `assets/products-cut/${p.folder}/${i + 1}.${p.ext[i]}?v=4`) : `assets/products-cut/${p.folder}/${i + 1}.png?v=2`;
+const refreshCart = () => { cart = window.ANCart ? window.ANCart.count() : 0; const n = $('#cartN'); if (n) n.textContent = cart; const b = $('#cartBtn'); if (b) b.classList.toggle('has', cart > 0); };
+const addToCart = (id, size) => { if (window.ANCart) window.ANCart.add(id, size); refreshCart(); };
 const waLink = msg => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
 /* scheda breve (catalogo, in evidenza, correlati) */
 const card = p => `
-  <a class="row${p.cat === 'collane' ? ' hang' : ''}" href="prodotto.html?p=${p.id}" aria-label="${txt(p.name)}">
+  <a class="row${p.cat === 'collane' ? ' hang' : ''}" href="${p.custom ? p.id + '.html' : 'prodotto.html?p=' + p.id}" aria-label="${txt(p.name)}">
     <span class="n">[${tr(label(p))}]</span>
-    <img class="th" src="${img(p, 0)}" alt="${txt(p.name)}, argento 925" loading="lazy">
+    <img class="th" src="${img(p, 0)}" alt="${txt(p.name)}${p.cat === 'oggetti' ? '' : ', argento 925'}" loading="lazy">
     <span class="nm">${txt(p.name)}</span>
-    <span class="pr">${eur(p.price)}</span>
+    <span class="pr">${eur(p.price, p)}</span>
   </a>`;
 
 function applyI18n() {
@@ -271,15 +287,17 @@ function applyI18n() {
   if ($('#list')) renderList();
   if ($('#featured')) renderFeatured();
   if ($('#carousel')) renderCarousel();
+  if ($('#objGrid')) $('#objGrid').innerHTML = PRODUCTS.filter(p => p.cat === 'oggetti').map(card).join('');
   if ($('#pp')) renderProduct();
   if ($('#faqList')) renderFaq();
+  if ($('#cartPage') && window.renderCart) window.renderCart();
   if ($('#sizeRows')) renderSizes();
   if ($('#dia')) sizeUpdate();
 }
 
 /* catalogo */
 function renderList() {
-  const items = PRODUCTS.filter(p => (fCat === 'tutti' || p.cat === fCat) && (fTheme === 'tutti' || p.theme.includes(fTheme)));
+  const items = PRODUCTS.filter(p => p.cat !== 'oggetti' && (fCat === 'tutti' || p.cat === fCat) && (fTheme === 'tutti' || p.theme.includes(fTheme)));
   $('#list').innerHTML = items.length ? items.map(card).join('') : `<p class="empty">${tr('empty')}</p>`;
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.f === fCat));
   $$('#chips button').forEach(b => b.classList.toggle('on', b.dataset.t === fTheme));
@@ -296,7 +314,7 @@ function renderCarousel() {
   $('#carousel').innerHTML = ids.map(id => { const p = PRODUCTS.find(x => x.id === id); return `
     <a class="cc" href="prodotto.html?p=${p.id}" aria-label="${txt(p.name)}">
       <img src="${img(p, 0)}" alt="${txt(p.name)}, argento 925" loading="lazy" draggable="false">
-      <span class="nm">${txt(p.name)}</span><span class="pr">${eur(p.price)}</span>
+      <span class="nm">${txt(p.name)}</span><span class="pr">${eur(p.price, p)}</span>
     </a>`; }).join('');
   carButtons();
 }
@@ -374,6 +392,7 @@ function setup3D(p, manifest) {
 
 /* scheda prodotto */
 function renderProduct() {
+  if (qs.get('p') === 'profumo') { location.replace('profumo.html'); return; }
   const p = PRODUCTS.find(x => x.id === qs.get('p'));
   if (!p) { $('#pp').innerHTML = `<p class="empty">${tr('pp.notfound')} <a class="link" href="catalogo.html">${tr('pp.back')}</a></p>`; return; }
   const n = String(PRODUCTS.indexOf(p) + 1).padStart(2, '0');
@@ -381,18 +400,20 @@ function renderProduct() {
   $('#crumbName').textContent = txt(p.name);
   $('#pp').innerHTML = `
     <div class="pp-gal${p.cat === 'collane' ? ' hang' : ''}">
-      <img id="ppMain" src="${img(p, 0)}" alt="${txt(p.name)}, argento 925">
+      <img id="ppMain" src="${img(p, 0)}" alt="${txt(p.name)}${p.cat === 'oggetti' ? '' : ', argento 925'}">
       <div class="pp-thumbs">${p.ext.map((_, i) => `<img src="${img(p, i)}" class="${i ? '' : 'on'}" alt="" data-i="${i}">`).join('')}</div>
     </div>
     <div class="pp-info">
       <p class="mono">N°${n} · [${tr(label(p))}]</p>
       <h1 class="d-title pp-name">${txt(p.name)}</h1>
-      <p class="pp-price">${eur(p.price)}</p>
-      ${p.cat !== 'collane' ? `<label class="pp-sz"><span class="mono">${tr('pp.size')}</span><input id="ppSize" type="text" placeholder="${tr('pp.size.ph')}"></label>` : ''}
-      <button class="btn" id="ppAdd">${tr('p.add')}</button>
-      <a class="btn ghost" id="ppWa" target="_blank" rel="noopener" href="#">${tr('p.ask')}</a>
+      <p class="pp-price">${eur(p.price, p)}</p>
+      ${p.cat !== 'collane' && p.cat !== 'oggetti' ? (p.sizes && p.sizes.length ? `<label class="pp-sz"><span class="mono">${tr('pp.size')}</span><select id="ppSize"><option value="">${pick(0, 'Scegli la misura', 'Choose your size', 'Größe wählen')}</option>${p.sizes.map(s => `<option>${s}</option>`).join('')}</select></label>` : `<label class="pp-sz"><span class="mono">${tr('pp.size')}</span><input id="ppSize" type="text" placeholder="${tr('pp.size.ph')}"></label>`) : ''}
+      ${p.stock === 0 ? `<p class="pp-stock out mono">${pick(0, 'Esaurito', 'Sold out', 'Ausverkauft')}</p>` : (p.stock > 0 && p.stock <= 3 ? `<p class="pp-stock mono">${pick(0, 'Ultimi ' + p.stock + ' pezzi', 'Only ' + p.stock + ' left', 'Nur noch ' + p.stock)}</p>` : '')}
+      ${p.lead && txt(p.lead) ? `<p class="pp-lead mono">${txt(p.lead)}</p>` : ''}
+      ${p.custom ? '' : `<button class="btn" id="ppAdd"${p.stock === 0 ? ' disabled' : ''}>${p.stock === 0 ? pick(0, 'Esaurito', 'Sold out', 'Ausverkauft') : tr('p.add')}</button>`}
+      <a class="btn${p.custom ? '' : ' ghost'}" id="ppWa" target="_blank" rel="noopener" href="#">${tr('p.ask')}</a>
       <p class="pp-desc">${txt(p.desc)}</p>
-      <dl class="specs">
+      <dl class="specs"${p.cat === 'oggetti' ? ' hidden' : ''}>
         <dt>${tr('p.mat')}</dt><dd>${tr('p.matv')}</dd>
         <dt>${tr('p.fin')}</dt><dd>${tr('p.finv')}</dd>
         <dt>${tr('p.stone')}</dt><dd>${txt(p.stone)}</dd>
@@ -408,19 +429,24 @@ function renderProduct() {
   $$('.pp-thumbs img').forEach(t => t.addEventListener('click', () => { $('#ppMain').src = img(p, +t.dataset.i); $('#ppMain').classList.toggle('worn', p.ext[+t.dataset.i] === 'jpg'); $$('.pp-thumbs img').forEach(x => x.classList.remove('on')); t.classList.add('on'); }));
   const old = $('.buybar'); if (old) old.remove();
   const bar = document.createElement('div'); bar.className = 'buybar';
-  bar.innerHTML = `<div><span class="mono">${txt(p.name)}</span><b>${eur(p.price)}</b></div><button class="btn" type="button">${tr('p.add')}</button>`;
+  bar.innerHTML = `<div><span class="mono">${txt(p.name)}</span><b>${eur(p.price, p)}</b></div><button class="btn" type="button">${tr(p.custom ? 'p.ask' : 'p.add')}</button>`;
   document.body.appendChild(bar);
-  $('.btn', bar).addEventListener('click', () => $('#ppAdd').click());
+  $('.btn', bar).addEventListener('click', () => (p.custom ? $('#ppWa') : $('#ppAdd')).click());
   spinReady.then(m => setupSpin(p, m));
   model3d.then(m => setup3D(p, m));
-  $('#ppAdd').addEventListener('click', () => { cart++; try { sessionStorage.setItem('an-cart', cart); } catch (e) {} $('#cartN').textContent = cart; });
+  if ($('#ppAdd')) $('#ppAdd').addEventListener('click', () => {
+    const szEl = $('#ppSize'), sz = szEl ? szEl.value.trim() : '';
+    if (szEl && !sz) { szEl.classList.add('need'); szEl.focus(); if (szEl.tagName === 'INPUT') szEl.placeholder = pick(0, 'Scrivi la misura (es. 18)', 'Enter your size (e.g. 18)', 'Größe eingeben (z. B. 18)'); return; }
+    if (szEl) szEl.classList.remove('need');
+    addToCart(p.id, sz); const b = $('#ppAdd'), t = b.textContent; b.textContent = '✓'; setTimeout(() => { b.textContent = t; }, 1400);
+  });
   $('#ppWa').addEventListener('click', () => {
     const sz = $('#ppSize') && $('#ppSize').value.trim();
     $('#ppWa').href = waLink(pick(0, 'Ciao, vorrei info su: ', 'Hi, I would like info about: ', 'Hallo, ich hätte gern Infos zu: ') + txt(p.name) + (sz ? pick(0, ` (misura ${sz})`, ` (size ${sz})`, ` (Größe ${sz})`) : ''));
   });
   $('#ppWa').href = waLink(pick(0, 'Ciao, vorrei info su: ', 'Hi, I would like info about: ', 'Hallo, ich hätte gern Infos zu: ') + txt(p.name));
   $$('.acc .qa button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('on')));
-  const rel = PRODUCTS.filter(x => x.id !== p.id).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
+  const rel = PRODUCTS.filter(x => x.id !== p.id && x.cat !== 'oggetti').sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
   $('#related').innerHTML = rel.map(card).join('');
 }
 
@@ -491,7 +517,7 @@ function observe() {
 $$('.langsw button, .ft-lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('an-lang', lang); } catch (e) {} applyI18n(); }));
 on('#tabs', 'click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
 on('#chips', 'click', e => { const b = e.target.closest('button'); if (b) setFilter(null, b.dataset.t); });
-on('#cartBtn', 'click', () => alert(pick(0, 'Il carrello verrà collegato nella fase successiva.', 'The cart will be connected in the next phase.', 'Der Warenkorb wird in der nächsten Phase angebunden.')));
+on('#cartBtn', 'click', () => { location.href = 'carrello.html'; })
 function closeMenu() { $('#mobileMenu').classList.remove('on'); $('#burger').classList.remove('on'); document.documentElement.classList.remove('menu-open'); }
 on('#burger', 'click', () => { const o = $('#mobileMenu').classList.toggle('on'); $('#burger').classList.toggle('on', o); document.documentElement.classList.toggle('menu-open', o); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
@@ -738,3 +764,23 @@ applyI18n(); observe(); fit();
   const wait = () => { if ($('#preloader') || root.classList.contains('loading')) return setTimeout(wait, 300); setTimeout(open, force ? 400 : 2500); };
   wait();
 })();
+
+(function(){var r=document.getElementById('ctpRail');if(!r)return;var d=false,x=0,s=0;r.addEventListener('mousedown',function(e){d=true;x=e.pageX;s=r.scrollLeft;r.classList.add('drag')});window.addEventListener('mouseup',function(){d=false;r.classList.remove('drag')});window.addEventListener('mousemove',function(e){if(d){r.scrollLeft=s-(e.pageX-x)}})})();
+
+(function(){var a=document.getElementById('ctpAnim');if(!a)return;var im=a.querySelectorAll('.ctp-stage img'),bt=a.querySelectorAll('.ctp-steps button'),i=0,t=null,vis=false;
+function go(n){i=n;im.forEach(function(e,k){e.classList.toggle('on',k===n)});bt.forEach(function(e,k){e.classList.toggle('on',k===n)})}
+function play(){stop();if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){go((i+1)%im.length)},2600)}
+function stop(){clearInterval(t);t=null}
+bt.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.s);if(vis)play()})});
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){go(0);play()}else stop()},{threshold:.5}).observe(a)})();
+
+(function(){var m=document.getElementById('duoMid');if(!m)return;var im=m.querySelectorAll('img'),i=0,t=null;
+var it=m.querySelectorAll('.duo2-it');
+function go(n){i=n;im.forEach(function(e,k){e.classList.toggle('on',k===n)});m.href=im[n].dataset.href;it.forEach(function(e,k){e.classList.remove('act');if(k===n){void e.offsetWidth;e.classList.add('act')}})}
+it.forEach(function(e,k){e.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();go(k);play()})});
+function stop(){clearInterval(t);t=null}
+function play(){stop();if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){go((i+1)%im.length)},3600)}
+go(0);new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else stop()},{threshold:.3}).observe(m)})();
+
+/* pagina profumo: aggiungi al carrello */
+{ const b = document.getElementById('pfAdd'); if (b) b.addEventListener('click', () => { addToCart('profumo', ''); const t = b.textContent; b.textContent = '✓'; setTimeout(() => { b.textContent = t; }, 1400); }); }

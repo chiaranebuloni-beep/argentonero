@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /account.html
+Disallow: /carrello.html
+Disallow: /grazie.html
+Disallow: /pagamento.html
+Disallow: /api/
+
+# Assistenti AI: consentiti
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://argentonero.shop/sitemap.xml

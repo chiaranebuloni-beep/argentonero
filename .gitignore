@@ -10,3 +10,8 @@ home-c.html
 home-d.html
 hero-prova.html
 .vercel
+
+# il backend ha un suo repository a parte (cartella backend/): non va in questo
+backend/
+.env
+js/catalog-data.js
