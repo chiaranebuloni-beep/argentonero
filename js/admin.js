@@ -24,7 +24,7 @@
     $('#adNav').hidden = true; $('#adWho').hidden = true; $('#adSearch').hidden = true;
     main.innerHTML = `<form class="ad-login" id="lf" autocomplete="on">
       <h1>Accedi</h1><p class="sub">Area riservata. Possono entrare solo i due amministratori.</p>
-      <label class="f"><span>Email</span><input type="email" name="email" autocomplete="username" required></label>
+      <label class="f"><span>Utente</span><input type="text" name="email" autocomplete="username" autocapitalize="none" required></label>
       <label class="f"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
       <p class="err" id="le"></p><button class="btn" type="submit">Entra</button></form>`;
     $('#lf').addEventListener('submit', async e => {
