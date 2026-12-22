@@ -2345,3 +2345,5 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 
 .ct-code{display:flex;gap:10px;max-width:420px;margin:16px 0 4px}.ct-code input{flex:1;padding:12px;background:transparent;border:1px solid currentColor;color:inherit;font:inherit}.ct-code .btn{padding:12px 18px}
+
+.ct-rates{display:grid;gap:8px;max-width:520px;margin:6px 0 16px}.ct-rates label{display:flex;gap:10px;align-items:center;border:1px solid currentColor;padding:12px 14px;cursor:pointer}.ct-rates label span{flex:1}.ct-rates input{accent-color:#fff}

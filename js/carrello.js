@@ -18,7 +18,7 @@
     en: {code: 'Discount code or gift card', apply: 'Apply', off: 'Discount', rm: 'Remove'},
     de: {code: 'Rabattcode oder Gutschein', apply: 'Anwenden', off: 'Rabatt', rm: 'Entfernen'}
   };
-  let CFG = {ship_it: 6.5, ship_world: 12, free_from: 100}, CODE = {code: '', discount: 0, msg: ''}, checked = '';
+  let CFG = {rates: [{id: 0, name: '', zone: 'IT', price: 6.5, free_from: 100, delivery: ''}, {id: 0, name: '', zone: 'WORLD', price: 12, free_from: 0, delivery: ''}]}, RATE = 0, CODE = {code: '', discount: 0, msg: ''}, checked = '';
   const post = (u, b) => fetch(u, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-AN': '1'}, body: JSON.stringify(b)}).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Errore'); return j; });
   fetch('/api/shop-config').then(r => r.ok ? r.json() : null).then(c => { if (c) { CFG = c; if (document.getElementById('cartPage') && window.renderCart) renderCart(); } }).catch(() => {});
   window.renderCart = function () {
@@ -27,8 +27,9 @@
     const rows = ANCart.get().map((it, idx) => ({it, idx, p: PRODUCTS.find(x => x.id === it.id)})).filter(r => r.p);
     if (!rows.length) { root.innerHTML = `<h1 class="acc-h">${D.h}</h1><p class="acc-none">${D.empty}</p><p style="margin-top:18px"><a class="btn" href="catalogo.html">${D.shop}</a></p>`; return; }
     const sub = rows.reduce((n, r) => n + r.it.qty * r.p.price, 0);
-    const XX = X[lang] || X.it, off = Math.min(CODE.discount || 0, sub), net = sub - off, FF = CFG.free_from;
-    const ship = country === 'IT' ? (net >= FF ? 0 : CFG.ship_it) : CFG.ship_world;
+    const XX = X[lang] || X.it, off = Math.min(CODE.discount || 0, sub), net = sub - off;
+    const zr = CFG.rates.filter(r => r.zone === (country === 'IT' ? 'IT' : 'WORLD')), rate = zr.find(r => r.id === RATE) || zr[0] || {price: 0, free_from: 0, id: 0}, FF = rate.free_from || 0;
+    const ship = FF > 0 && net >= FF ? 0 : rate.price;
     const key = CODE.code + '|' + JSON.stringify(ANCart.get());
     if (CODE.code && checked !== key) { checked = key; post('/api/checkout/code', {code: CODE.code, items: ANCart.get()}).then(r => { CODE.discount = r.discount; renderCart(); }).catch(e => { CODE = {code: '', discount: 0, msg: e.message}; renderCart(); }); }
     root.innerHTML = `<h1 class="acc-h">${D.h}</h1>
@@ -36,9 +37,10 @@
         <div class="ct-q"><button type="button" data-q="${r.idx}" data-d="-1" aria-label="-">−</button><span>${r.it.qty}</span><button type="button" data-q="${r.idx}" data-d="1" aria-label="+">+</button><button type="button" class="acc-link ct-rm" data-rm="${r.idx}">${D.rm}</button></div></div>
         <b class="ct-p">${money(r.it.qty * r.p.price)}</b></div>`).join('')}</div>
       <label class="acc-f" style="max-width:320px;margin:22px 0"><span>${D.dest}</span><select id="ctC"><option value="IT" ${country === 'IT' ? 'selected' : ''}>${D.it}</option><option value="WORLD" ${country !== 'IT' ? 'selected' : ''}>${D.world}</option></select></label>
-      <div class="ct-sum"><p><span>${D.sub}</span><b>${money(sub)}</b></p><p><span>${D.ship}</span><b>${ship ? money(ship) : D.free}</b></p>
+      ${zr.length > 1 ? `<div class="ct-rates">${zr.map(r => `<label><input type="radio" name="rt" value="${r.id}" ${r.id === rate.id ? 'checked' : ''}><span>${esc(r.name)}${r.delivery ? ' · ' + esc(r.delivery) : ''}</span><b>${r.price ? money(r.price) : D.free}</b></label>`).join('')}</div>` : (rate.delivery ? `<p class="acc-m">${esc(rate.delivery)}</p>` : '')}
+      <div class="ct-sum"><p><span>${D.sub}</span><b>${money(sub)}</b></p><p><span>${rate.name ? esc(rate.name) : D.ship}</span><b>${ship ? money(ship) : D.free}</b></p>
         ${off ? `<p><span>${XX.off} (${esc(CODE.code)})</span><b>− ${money(off)}</b></p>` : ''}
-        ${country === 'IT' && net < FF ? `<p class="acc-m">${D.gift} ${money(FF - net)} ${D.toFree}</p>` : ''}
+        ${FF > 0 && net < FF ? `<p class="acc-m">${D.gift} ${money(FF - net)} ${D.toFree}</p>` : ''}
         <p class="ct-t"><span>${D.tot}</span><b>${money(net + ship)}</b></p></div>
       <div class="ct-code"><input id="ctCode" type="text" placeholder="${XX.code}" value="${esc(CODE.code)}" autocomplete="off"><button type="button" class="btn ghost" id="ctApply">${CODE.code ? XX.rm : XX.apply}</button></div><p class="acc-err" id="ctCE">${esc(CODE.msg || '')}</p>
       <label class="acc-c" style="margin:18px 0 8px"><input type="checkbox" id="ctT"><span>${D.terms} <a href="spedizioni-resi.html" target="_blank">${D.tl}</a></span></label>
@@ -53,13 +55,14 @@
       catch (e) { CODE = {code: '', discount: 0, msg: e.message}; }
       renderCart();
     };
+    root.querySelectorAll('[name=rt]').forEach(i => i.onchange = () => { RATE = +i.value; renderCart(); });
     root.querySelector('#ctC').onchange = e => { try { localStorage.setItem('an-country', e.target.value); } catch (er) {} renderCart(); };
     root.querySelector('#ctPay').onclick = async () => {
       const err = root.querySelector('#ctE'); err.textContent = '';
       if (!root.querySelector('#ctT').checked) { err.textContent = D.need; return; }
       const btn = root.querySelector('#ctPay'); btn.disabled = true; btn.textContent = D.paying;
       try {
-        const r = await fetch('/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-AN': '1'}, body: JSON.stringify({items: ANCart.get(), country, lang, code: CODE.code})});
+        const r = await fetch('/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-AN': '1'}, body: JSON.stringify({items: ANCart.get(), country, lang, code: CODE.code, rate: rate.id})});
         const j = await r.json().catch(() => ({})); if (!r.ok || !j.url) throw new Error(j.error || D.err);
         location.href = j.url;
       } catch (e) { err.textContent = e.message; btn.disabled = false; btn.textContent = D.pay; }

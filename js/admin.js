@@ -367,15 +367,29 @@
     main.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => copy(location.origin + '/pagamento.html?l=' + b.dataset.cp));
     main.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Eliminare questo link?')) return; await api('paylinks/' + b.dataset.del, 'DELETE'); linksView(); });
   }
-  async function settingsView() {
-    const s = await api('settings');
-    main.innerHTML = `<h1>Impostazioni</h1><div class="ad-card" style="max-width:640px"><h2>Spedizioni</h2>
-      <label class="f"><span>Spedizione in Italia (€)</span><input type="number" id="s1" min="0" step="0.5" value="${s.ship_it}"></label>
-      <label class="f"><span>Spedizione estero (€)</span><input type="number" id="s2" min="0" step="0.5" value="${s.ship_world}"></label>
-      <label class="f"><span>Spedizione gratuita in Italia da (€)</span><input type="number" id="s3" min="0" step="1" value="${s.free_from}"></label>
-      <button class="btn" id="ssave" type="button" style="width:max-content">Salva</button>
-      <p class="help">Valgono subito per il carrello e il pagamento. Il testo della pagina "Spedizioni e resi" resta da aggiornare a mano se cambi le cifre.</p></div>`;
-    $('#ssave').onclick = async () => { try { await api('settings', 'POST', {ship_it: $('#s1').value, ship_world: $('#s2').value, free_from: $('#s3').value}); toast('Salvato'); } catch (er) { toast(er.message, true); } };
+  async function ratesView() {
+    const rs = await api('rates');
+    const ZN = {IT: 'Italia', WORLD: 'Estero'};
+    main.innerHTML = `<div class="ad-bar" style="justify-content:space-between"><h1 style="margin:0">Spedizioni</h1><button class="btn" id="rnew" type="button">+ Nuova tariffa</button></div>
+      <div class="ov-card tbl-card pt"><table class="ov-tbl big pt-t"><thead><tr><th>Nome mostrato al cliente</th><th>Paesi</th><th>Prezzo</th><th>Gratis da</th><th class="hide-m">Tempi di consegna</th><th>Attiva</th><th></th></tr></thead><tbody>
+      ${rs.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${ZN[r.zone]}</td><td>${r.price ? eur(r.price) : 'Gratis'}</td><td>${r.free_from ? eur(r.free_from) : '—'}</td><td class="hide-m">${esc(r.delivery || '—')}</td><td><span class="mk ${r.active ? 'y' : 'n'}">${r.active ? '✓' : '✕'}</span></td><td><button class="btn ghost" data-ed="${r.id}" type="button">Modifica</button></td></tr>`).join('') || '<tr><td colspan="7" class="help" style="padding:24px">Nessuna tariffa: i clienti non potranno ordinare.</td></tr>'}</tbody></table>
+        <div class="pt-foot">${rs.length} tariffe di spedizione</div></div>
+      <div class="ad-card" id="rform" style="margin-top:18px;max-width:720px" hidden><h2 id="rtitle">Nuova tariffa</h2>
+        <label class="f"><span>Nome mostrato al cliente</span><input type="text" id="rn" placeholder="es. Spedizione standard"></label>
+        <div class="two"><label class="f"><span>Paesi</span><select id="rz"><option value="IT">Italia</option><option value="WORLD">Estero</option></select></label>
+        <label class="f"><span>Prezzo (€, 0 = gratis)</span><input type="number" id="rp" min="0" step="0.5"></label></div>
+        <div class="two"><label class="f"><span>Gratis da (€, vuoto = mai)</span><input type="number" id="rf" min="0" step="1"></label>
+        <label class="f"><span>Tempi di consegna</span><input type="text" id="rd" placeholder="es. 24/48 ore"></label></div>
+        <div class="chk"><label><input type="checkbox" id="ra" checked>Attiva</label></div>
+        <div class="ad-actions"><button class="btn" id="rsave" type="button">Salva</button><button class="btn danger" id="rdel" type="button" hidden>Elimina</button><button class="btn ghost" id="rcancel" type="button">Annulla</button></div>
+        <p class="help">Se per un paese ci sono più tariffe attive, il cliente sceglie nel carrello. Il testo della pagina "Spedizioni e resi" resta da aggiornare a mano.</p></div>`;
+    let cur = null;
+    const open = r => { cur = r; $('#rform').hidden = false; $('#rtitle').textContent = r ? 'Modifica tariffa' : 'Nuova tariffa'; $('#rn').value = r ? r.name : ''; $('#rz').value = r ? r.zone : 'IT'; $('#rp').value = r ? r.price : ''; $('#rf').value = r && r.free_from ? r.free_from : ''; $('#rd').value = r ? r.delivery || '' : ''; $('#ra').checked = r ? !!r.active : true; $('#rdel').hidden = !r; $('#rform').scrollIntoView({behavior: 'smooth'}); };
+    $('#rnew').onclick = () => open(null);
+    $('#rcancel').onclick = () => { $('#rform').hidden = true; };
+    main.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => open(rs.find(x => x.id == b.dataset.ed)));
+    $('#rsave').onclick = async () => { try { await api('rates', 'POST', {id: cur && cur.id, position: cur ? cur.position : 0, name: $('#rn').value, zone: $('#rz').value, price: $('#rp').value, free_from: $('#rf').value, delivery: $('#rd').value, active: $('#ra').checked}); toast('Salvato'); ratesView(); } catch (er) { toast(er.message, true); } };
+    $('#rdel').onclick = async () => { if (!confirm('Eliminare questa tariffa?')) return; try { await api('rates/' + cur.id, 'DELETE'); ratesView(); } catch (er) { toast(er.message, true); } };
   }
 
   /* ---------- instradamento ---------- */
@@ -385,15 +399,15 @@
     $('#adName').textContent = me.split('@')[0]; $('#adAv').textContent = me[0].toUpperCase();
     const h = (location.hash || '#/panoramica').replace('#/', '').split('/');
     document.querySelectorAll('#adNav a').forEach(a => a.classList.toggle('on', a.dataset.r === h[0]));
-    const TT = {panoramica: 'Panoramica', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', statistiche: 'Statistiche', codici: 'Codici sconto', link: 'Link di pagamento', impostazioni: 'Impostazioni'};
+    const TT = {panoramica: 'Panoramica', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', statistiche: 'Statistiche', codici: 'Codici sconto', link: 'Link di pagamento', spedizioni: 'Spedizioni'};
     $('#adCrumb').textContent = TT[h[0]] || 'Panoramica';
-    try { if (h[0] === 'panoramica' || !h[0]) await overview(); else if (h[0] === 'ordini') await ordersAdmin(h[1]); else if (h[0] === 'clienti') await customersView(); else if (h[0] === 'statistiche') await statsView(); else if (h[0] === 'codici') await codesView(); else if (h[0] === 'link') await linksView(); else if (h[0] === 'impostazioni') await settingsView(); else if (h[0] === 'prodotti' && h[1]) await editView(decodeURIComponent(h[1])); else await listView(); }
+    try { if (h[0] === 'panoramica' || !h[0]) await overview(); else if (h[0] === 'ordini') await ordersAdmin(h[1]); else if (h[0] === 'clienti') await customersView(); else if (h[0] === 'statistiche') await statsView(); else if (h[0] === 'codici') await codesView(); else if (h[0] === 'link') await linksView(); else if (h[0] === 'spedizioni') await ratesView(); else if (h[0] === 'prodotti' && h[1]) await editView(decodeURIComponent(h[1])); else await listView(); }
     catch (e) { if (me) toast(e.message, true); }
   }
   /* menu a scomparsa + ricerca */
   $('#adTg').addEventListener('click', () => document.body.classList.toggle('side-off'));
   const q = $('#adQ'), res = $('#adRes'); let idx = null, sel = -1;
-  const SECT = [['Panoramica', '#/panoramica'], ['Ordini', '#/ordini'], ['Prodotti', '#/prodotti'], ['Nuovo prodotto', '#/prodotti/nuovo'], ['Clienti', '#/clienti'], ['Statistiche', '#/statistiche'], ['Codici sconto', '#/codici'], ['Link di pagamento', '#/link'], ['Impostazioni', '#/impostazioni']];
+  const SECT = [['Panoramica', '#/panoramica'], ['Ordini', '#/ordini'], ['Prodotti', '#/prodotti'], ['Nuovo prodotto', '#/prodotti/nuovo'], ['Clienti', '#/clienti'], ['Statistiche', '#/statistiche'], ['Codici sconto', '#/codici'], ['Link di pagamento', '#/link'], ['Spedizioni', '#/spedizioni']];
   async function loadIdx() {
     if (idx) return idx; idx = [...SECT.map(([t, h]) => ({t, h, s: 'Sezione'}))];
     try { (await api('products')).forEach(p => idx.push({t: p.name.it, h: '#/prodotti/' + p.id, s: 'Prodotto', k: p.id})); } catch (e) {}
