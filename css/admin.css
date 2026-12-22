@@ -265,3 +265,6 @@ h1{font-size:34px;font-weight:600;letter-spacing:-.01em}
 .mk.y{background:#dcfce7;color:#15803d}.mk.n{background:#eceef1;color:#4b5563}
 .kb{border:1px solid var(--line);border-radius:5px;padding:1px 9px;font:15px inherit;color:var(--mute)}
 .pt-foot{padding:14px 20px;border-top:1px solid var(--line);font-size:16px;font-weight:500}
+
+/* scala desktop più compatta (come Mèmo) */
+@media (min-width:861px){body{zoom:.8}}
