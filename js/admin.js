@@ -335,7 +335,7 @@
       <div class="ov-card tbl-card pt"><table class="ov-tbl big pt-t"><thead><tr><th>Codice</th><th>Tipo</th><th>Valore</th><th>Usi</th><th>Residuo</th><th>Scade</th><th></th></tr></thead><tbody>
       ${cs.map(c => `<tr><td><b>${esc(c.code)}</b>${c.note ? '<br><span class="m">' + esc(c.note) + '</span>' : ''}</td><td>${KIND[c.kind]}</td><td>${val(c)}</td><td>${c.uses}${c.max_uses ? ' / ' + c.max_uses : ''}</td><td>${c.kind === 'gift' ? eur(c.balance) : '—'}</td><td>${c.expires ? new Date(c.expires * 1000).toLocaleDateString('it-IT') : '—'}</td><td><button class="btn ghost" data-delc="${esc(c.code)}" type="button">Elimina</button></td></tr>`).join('') || '<tr><td colspan="7" class="help" style="padding:24px">Nessun codice.</td></tr>'}
       </tbody></table></div>
-      <div class="ad-card" id="cform" style="margin-top:18px;max-width:760px" hidden><h2>Nuovo codice</h2>
+      <div class="ad-card" id="cform" style="margin-top:18px" hidden><h2>Nuovo codice</h2>
         <div class="two"><label class="f"><span>Codice (lettere e numeri)</span><input type="text" id="cc" placeholder="es. NATALE10"></label>
         <label class="f"><span>Tipo</span><select id="ck"><option value="percent">Sconto in percentuale</option><option value="fixed">Sconto in euro</option><option value="gift">Buono regalo (credito)</option></select></label></div>
         <div class="two"><label class="f"><span>Valore (% oppure €)</span><input type="number" id="cv" min="1" step="1"></label>
@@ -354,7 +354,7 @@
     const ls = await api('paylinks');
     main.innerHTML = `<h1>Link di pagamento</h1>
       <p class="help" style="font-size:16px;max-width:680px">Per i pezzi su misura: concordi il prezzo con il cliente su WhatsApp, crei qui il link e glielo mandi. Lui paga con carta e l'ordine compare tra gli Ordini.</p>
-      <div class="ad-card" style="max-width:680px;margin-bottom:18px"><h2>Nuovo link</h2>
+      <div class="ad-card" style="margin:18px 0"><h2>Nuovo link</h2>
         <label class="f"><span>Cosa sta pagando il cliente</span><input type="text" id="ld" placeholder="es. Copri tappo su misura per Harley"></label>
         <div class="two"><label class="f"><span>Importo (€)</span><input type="number" id="la" min="1" step="1"></label>
         <label class="f"><span>Spedizione (€, 0 = gratuita)</span><input type="number" id="ls" min="0" step="0.5" value="0"></label></div>
@@ -376,7 +376,7 @@
       <div class="ov-card tbl-card pt"><table class="ov-tbl big pt-t"><thead><tr><th>Nome mostrato al cliente</th><th>Paesi</th><th>Prezzo</th><th>Gratis da</th><th class="hide-m">Tempi di consegna</th><th>Attiva</th><th></th></tr></thead><tbody>
       ${rs.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${ZN[r.zone]}</td><td>${r.price ? eur(r.price) : 'Gratis'}</td><td>${r.free_from ? eur(r.free_from) : '—'}</td><td class="hide-m">${esc(r.delivery || '—')}</td><td><span class="mk ${r.active ? 'y' : 'n'}">${r.active ? '✓' : '✕'}</span></td><td><button class="btn ghost" data-ed="${r.id}" type="button">Modifica</button></td></tr>`).join('') || '<tr><td colspan="7" class="help" style="padding:24px">Nessuna tariffa: i clienti non potranno ordinare.</td></tr>'}</tbody></table>
         <div class="pt-foot">${rs.length} tariffe di spedizione</div></div>
-      <div class="ad-card" id="rform" style="margin-top:18px;max-width:720px" hidden><h2 id="rtitle">Nuova tariffa</h2>
+      <div class="ad-card" id="rform" style="margin-top:18px" hidden><h2 id="rtitle">Nuova tariffa</h2>
         <label class="f"><span>Nome mostrato al cliente</span><input type="text" id="rn" placeholder="es. Spedizione standard"></label>
         <div class="two"><label class="f"><span>Paesi</span><select id="rz"><option value="IT">Italia</option><option value="WORLD">Estero</option></select></label>
         <label class="f"><span>Prezzo (€, 0 = gratis)</span><input type="number" id="rp" min="0" step="0.5"></label></div>
